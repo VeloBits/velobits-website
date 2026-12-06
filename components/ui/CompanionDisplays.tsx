@@ -119,13 +119,17 @@ function AlertBanner({
   );
 }
 
-/** A bike-mounted display, wide: next turn on the left, map and speed on the right. */
+/**
+ * A tablet-sized bike display in landscape (the plan's large tier): the route and riders take
+ * the left two thirds, the turn card and the tiles sit on the right. No ahead-and-behind count
+ * at this size, because the riders are on the map.
+ */
 export function BikeDisplayLandscape({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 380 230"
       role="img"
-      aria-label="Illustration of a bike-mounted display in landscape: a next-turn card, a live map with riders, speed and arrival time, and an alert banner"
+      aria-label="Illustration of a bike-mounted tablet display in landscape: a live map with the route and riders on the left, the next-turn card, speed, distance left and arrival time on the right, and an alert banner on top"
       className={`${base} ${className}`}
     >
       <rect
@@ -143,47 +147,44 @@ export function BikeDisplayLandscape({ className = "" }: { className?: string })
 
       <AlertBanner x={24} y={22} w={332} tag="HEADS UP" text="Maya: fuel stop ahead" />
 
+      <MiniMap x={24} y={62} w={226} h={134} id="cd-land-map" />
+
       <rect
-        x="24"
+        x="262"
         y="62"
-        width="150"
-        height="104"
+        width="94"
+        height="66"
         rx="12"
         fill={PANEL}
         stroke="#ffffff"
         strokeOpacity="0.08"
       />
-      <TurnArrow x={38} y={80} />
-      <text x="106" y="98" fontSize="22" fontWeight="800" fill={TEXT} fontFamily={SANS}>
+      <TurnArrow x={270} y={70} scale={0.55} />
+      <text x="304" y="92" fontSize="16" fontWeight="800" fill={TEXT} fontFamily={SANS}>
         400 m
       </text>
-      <text x="106" y="118" fontSize="11" fill={MUTED} fontFamily={SANS}>
-        Turn left
+      <text x="270" y="118" fontSize="10" fill={MUTED} fontFamily={SANS}>
+        Turn left, Ring Road
       </text>
-      <text x="38" y="150" fontSize="11" fill={MUTED} fontFamily={SANS}>
-        onto Ring Road
-      </text>
-
-      <MiniMap x={186} y={62} w={170} h={104} id="cd-land-map" />
 
       <g fontFamily={SANS}>
-        <text x="24" y="196" fontSize="18" fontWeight="800" fill={TEXT}>
+        <text x="264" y="148" fontSize="15" fontWeight="800" fill={TEXT}>
           62
         </text>
-        <text x="46" y="196" fontSize="10" fill={MUTED}>
+        <text x="284" y="148" fontSize="10" fill={MUTED}>
           km/h
         </text>
-        <text x="98" y="196" fontSize="18" fontWeight="800" fill={TEXT}>
-          14:32
-        </text>
-        <text x="154" y="196" fontSize="10" fill={MUTED}>
-          arrive
-        </text>
-        <text x="204" y="196" fontSize="18" fontWeight="800" fill={TEXT}>
+        <text x="264" y="170" fontSize="15" fontWeight="800" fill={TEXT}>
           18 km
         </text>
-        <text x="356" y="196" textAnchor="end" fontSize="10" fill={MUTED}>
-          2 ahead, 1 behind
+        <text x="306" y="170" fontSize="10" fill={MUTED}>
+          left
+        </text>
+        <text x="264" y="192" fontSize="15" fontWeight="800" fill={TEXT}>
+          14:32
+        </text>
+        <text x="306" y="192" fontSize="10" fill={MUTED}>
+          arrive
         </text>
       </g>
     </svg>

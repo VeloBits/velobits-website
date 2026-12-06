@@ -368,7 +368,7 @@ export const revonCompanion = {
     {
       icon: "lock",
       title: "Private by design",
-      body: "A display has no account and never signs in. Your Medical ID, phone numbers and ride history are never sent to it.",
+      body: "A display has no account and never signs in. Your Medical ID, phone numbers, saved places, bikes and ride history are never sent to it.",
     },
     {
       icon: "shield",
