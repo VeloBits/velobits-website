@@ -18,6 +18,22 @@ describe("Revon section: companion displays block", () => {
     expect(labels.some((l) => /Android Auto/i.test(l))).toBe(true);
   });
 
+  it("the phone-sized and tablet-sized displays draw the map under or beside the turn card", () => {
+    render(<Revon />);
+    const block = document.getElementById("companion")!;
+    const labelOf = (re: RegExp) =>
+      within(block)
+        .getAllByRole("img")
+        .find((i) => re.test(i.getAttribute("aria-label") ?? ""))!;
+    const landscape = labelOf(/landscape/i);
+    const portrait = labelOf(/upright/i);
+    const watch = labelOf(/watch/i);
+    expect(landscape.querySelector("#cd-land-map")).not.toBeNull();
+    expect(portrait.querySelector("#cd-port-map")).not.toBeNull();
+    expect(portrait.getAttribute("aria-label")).toMatch(/live map/);
+    expect(watch.querySelector("clipPath")).toBeNull();
+  });
+
   it("every illustration shows a next-turn card and an alert", () => {
     render(<Revon />);
     const block = document.getElementById("companion")!;
@@ -60,8 +76,11 @@ describe("Privacy policy: companion displays", () => {
     const t = text();
     expect(t).toContain("Companion displays (coming soon)");
     expect(t).toMatch(/next turn \(the manoeuvre, the instruction and the distance\)/);
-    expect(t).toMatch(/phone-sized\s+screens also show how many riders are ahead and behind/);
-    expect(t).toMatch(/Tablet-sized screens add your\s+position and heading, the route line/);
+    expect(t).toMatch(/so\s+they can draw the map/);
+    expect(t).toMatch(
+      /a phone-sized display that draws no\s+map shows how many riders are ahead and behind instead/
+    );
+    expect(t).toMatch(/Tablet-sized screens also get where\s+an alert happened/);
     expect(t).toMatch(/where an alert happened/);
     expect(t).toMatch(
       /never\s+receives your Medical ID, phone numbers, email address, account ID, sign-in details, ride\s+history, saved places or bike details/
@@ -71,7 +90,15 @@ describe("Privacy policy: companion displays", () => {
   it("says a display has no account and never contacts a server", () => {
     const t = text();
     expect(t).toMatch(/has no account and never signs in: pairing takes its place/);
-    expect(t).toMatch(/do not contact Velobits or any other server/);
+    expect(t).toMatch(/never contact a Velobits server/);
+    expect(t).toMatch(/fetches one thing from the internet: map tiles/);
+    expect(t).toMatch(/only when\s+the device has a connection/);
+    expect(t).toMatch(/OpenStreetMap tile provider/);
+    expect(t).toMatch(/sees the device.s IP\s+address and which tiles it asks for/);
+    expect(t).toMatch(/phone passes the tiles on over a private Wi-Fi link/);
+    expect(t).toMatch(/the display contacts nobody/);
+    expect(t).toMatch(/watch app fetches nothing from the internet/);
+    expect(t).not.toMatch(/or any other\s+server/);
     expect(t).toMatch(/Wearable Data Layer/);
     expect(t).toMatch(/Google services and follow\s+Google/);
     expect(t).toMatch(/Android Auto is the Revon phone app\s+drawn on your car or bike screen/);
@@ -105,6 +132,7 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toMatch(/Nearby devices \(Bluetooth scan and connect\)/);
     expect(t).toMatch(/connected-device\s+foreground service/);
     expect(t).toMatch(/asks for no location, contacts, storage or camera access/);
+    expect(t).toMatch(/internet only for map tiles and Wi-Fi to join/);
     expect(t).toMatch(/This is the list\s+we expect today/);
     expect(t).not.toMatch(/Apple Watch|Live Activity/);
   });

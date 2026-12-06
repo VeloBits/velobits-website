@@ -199,22 +199,33 @@ const sections: LegalSectionData[] = [
           navigation state and destination name, your display name, your units, theme and clock
           settings, and every alert your phone shows: SOS and its kind, hazards, hand signals,
           heads-ups, status changes, and riders joining and leaving. Phone-sized and larger screens
-          add the turn after, distance and time left, arrival time and your speed, and phone-sized
-          screens also show how many riders are ahead and behind. Tablet-sized screens add your
-          position and heading, the route line, the names, colours, statuses and positions of the
-          other riders in your ride, and where an alert happened. Android Auto is the Revon phone
-          app drawn on your car or bike screen, so it shows what the phone shows. A display never
-          receives your Medical ID, phone numbers, email address, account ID, sign-in details, ride
-          history, saved places or bike details.
+          add the turn after, distance and time left, arrival time and your speed. They also get
+          your position and heading, the route line, and the names, colours, statuses and positions
+          of the other riders in your ride, so they can draw the map; a phone-sized display that
+          draws no map shows how many riders are ahead and behind instead. Tablet-sized screens also
+          get where an alert happened. Android Auto is the Revon phone app drawn on your car or bike
+          screen, so it shows what the phone shows. A display never receives your Medical ID, phone
+          numbers, email address, account ID, sign-in details, ride history, saved places or bike
+          details.
         </P>
         <P>
           A display has no account and never signs in: pairing takes its place. The RevonCompanion
-          and watch apps do not contact Velobits or any other server, and have no analytics or crash
-          reporting in this release. Your phone and RevonCompanion talk over Bluetooth, encrypted
-          between the two devices after you confirm the same six-digit code on both screens. A watch
-          is paired with your phone through Google&apos;s Wearable Data Layer, and Android Auto is
-          drawn by the phone app on the car or bike screen. Those two are Google services and follow
-          Google&apos;s own terms and privacy policy.
+          and watch apps never contact a Velobits server, and have no analytics or crash reporting
+          in this release. RevonCompanion fetches one thing from the internet: map tiles, and only
+          when the device has a connection. It asks the OpenStreetMap tile provider that Revon uses
+          (see section 5) for the tiles of the area on screen, and that provider sees the
+          device&apos;s IP address and which tiles it asks for, as it does for your phone. Without a
+          connection your phone passes the tiles on over a private Wi-Fi link that it opens between
+          the two devices, and the display contacts nobody. The watch app fetches nothing from the
+          internet.
+        </P>
+        <P>
+          Your phone and RevonCompanion talk over Bluetooth, encrypted between the two devices after
+          you confirm the same six-digit code on both screens. The name and password of the private
+          Wi-Fi link travel over that encrypted Bluetooth link. A watch is paired with your phone
+          through Google&apos;s Wearable Data Layer, and Android Auto is drawn by the phone app on
+          the car or bike screen. Those two are Google services and follow Google&apos;s own terms
+          and privacy policy.
         </P>
         <P>
           A display keeps the pairing (your phone&apos;s ID and name, a key and the date) in the
@@ -245,8 +256,9 @@ const sections: LegalSectionData[] = [
           Android Auto navigation access. RevonCompanion: on Android, Nearby devices (Bluetooth
           advertise and connect); on iOS, Bluetooth; and on both, the microphone and speech
           recognition for voice commands. The watch app needs nothing beyond the Data Layer.
-          RevonCompanion asks for no location, contacts, storage or camera access. This is the list
-          we expect today, and your phone shows what each app asks for.
+          RevonCompanion asks for no location, contacts, storage or camera access, and uses the
+          internet only for map tiles and Wi-Fi to join your phone&apos;s local link. This is the
+          list we expect today, and your phone shows what each app asks for.
         </P>
         <P>
           <strong className="text-foreground">Invite links and QR codes.</strong> An invite contains
@@ -477,7 +489,7 @@ const sections: LegalSectionData[] = [
             [
               "Nearby devices (coming soon)",
               "A Bluetooth connection to a display you pair.",
-              "Stays between your phone and your own display. Not sent to our servers.",
+              "Stays between your phone and your own display. Not sent to our servers. A display may fetch map tiles from the OpenStreetMap tile provider.",
             ],
             [
               "Voice commands (coming soon)",

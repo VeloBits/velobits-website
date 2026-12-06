@@ -177,13 +177,13 @@ export function BikeDisplayLandscape({ className = "" }: { className?: string })
         <text x="264" y="170" fontSize="15" fontWeight="800" fill={TEXT}>
           18 km
         </text>
-        <text x="306" y="170" fontSize="10" fill={MUTED}>
+        <text x="320" y="170" fontSize="10" fill={MUTED}>
           left
         </text>
         <text x="264" y="192" fontSize="15" fontWeight="800" fill={TEXT}>
           14:32
         </text>
-        <text x="306" y="192" fontSize="10" fill={MUTED}>
+        <text x="312" y="192" fontSize="10" fill={MUTED}>
           arrive
         </text>
       </g>
@@ -191,13 +191,16 @@ export function BikeDisplayLandscape({ className = "" }: { className?: string })
   );
 }
 
-/** The same display held upright: a taller stack, so the turn card is the biggest thing. */
+/**
+ * A phone-sized display held upright (the plan's medium tier, drawing the map): the alert
+ * banner, the next-turn card, the map with the route and riders under it, and the tiles below.
+ */
 export function BikeDisplayPortrait({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 220 380"
       role="img"
-      aria-label="Illustration of a bike-mounted display held upright: an alert banner, a large next-turn card, distance left and speed"
+      aria-label="Illustration of a bike-mounted phone display held upright: an alert banner, the next-turn card, a live map with the route and riders under it, and speed, distance left and arrival time below"
       className={`${base} ${className}`}
     >
       <rect
@@ -217,62 +220,45 @@ export function BikeDisplayPortrait({ className = "" }: { className?: string }) 
 
       <rect
         x="24"
-        y="68"
+        y="62"
         width="172"
-        height="150"
-        rx="14"
-        fill={PANEL}
-        stroke="#ffffff"
-        strokeOpacity="0.08"
-      />
-      <TurnArrow x={68} y={86} scale={1.5} />
-      <text
-        x="110"
-        y="190"
-        textAnchor="middle"
-        fontSize="28"
-        fontWeight="800"
-        fill={TEXT}
-        fontFamily={SANS}
-      >
-        400 m
-      </text>
-      <text x="110" y="208" textAnchor="middle" fontSize="11" fill={MUTED} fontFamily={SANS}>
-        Turn left onto Ring Road
-      </text>
-
-      <rect
-        x="24"
-        y="230"
-        width="172"
-        height="52"
+        height="88"
         rx="12"
         fill={PANEL}
         stroke="#ffffff"
         strokeOpacity="0.08"
       />
-      <text x="38" y="254" fontSize="10" fill={MUTED} fontFamily={SANS}>
-        THEN
+      <TurnArrow x={34} y={72} scale={0.75} />
+      <text x="88" y="100" fontSize="24" fontWeight="800" fill={TEXT} fontFamily={SANS}>
+        400 m
       </text>
-      <text x="38" y="272" fontSize="13" fontWeight="700" fill={TEXT} fontFamily={SANS}>
-        Right in 1.2 km
+      <text x="88" y="118" fontSize="10" fill={MUTED} fontFamily={SANS}>
+        Turn left onto Ring Road
+      </text>
+      <text x="88" y="136" fontSize="10" fill={MUTED} fontFamily={SANS}>
+        Then right in 1.2 km
       </text>
 
+      <MiniMap x={24} y={160} w={172} h={118} id="cd-port-map" />
+
       <g fontFamily={SANS}>
-        <text x="24" y="318" fontSize="30" fontWeight="800" fill={TEXT}>
+        <text x="26" y="318" fontSize="18" fontWeight="800" fill={TEXT}>
           62
         </text>
-        <text x="62" y="318" fontSize="11" fill={MUTED}>
+        <text x="26" y="336" fontSize="9" fill={MUTED}>
           km/h
         </text>
-        <text x="196" y="318" textAnchor="end" fontSize="18" fontWeight="800" fill={TEXT}>
-          18 km left
+        <text x="84" y="318" fontSize="18" fontWeight="800" fill={TEXT}>
+          18 km
         </text>
-        <text x="24" y="346" fontSize="11" fill={MUTED}>
-          Arrive 14:32
+        <text x="84" y="336" fontSize="9" fill={MUTED}>
+          left
         </text>
-        <text x="196" y="346" textAnchor="end" fontSize="11" fill={MUTED}>
-          2 ahead, 1 behind
+        <text x="150" y="318" fontSize="18" fontWeight="800" fill={TEXT}>
+          14:32
+        </text>
+        <text x="150" y="336" fontSize="9" fill={MUTED}>
+          arrive
         </text>
       </g>
     </svg>

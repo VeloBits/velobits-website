@@ -344,7 +344,7 @@ export const revonCompanion = {
       id: "bike-portrait",
       icon: "phone",
       title: "Bike display, portrait",
-      body: "The same display held upright, with the next turn at its biggest.",
+      body: "A phone held upright on the handlebars: the next turn on top, the map below it.",
     },
     {
       id: "watch",
@@ -363,7 +363,7 @@ export const revonCompanion = {
     {
       icon: "bluetooth",
       title: "Pair once",
-      body: "Confirm the same six-digit code on both screens. After that, they find each other.",
+      body: "Pair a phone or tablet once with a six-digit code shown on both screens. After that, they find each other.",
     },
     {
       icon: "lock",
