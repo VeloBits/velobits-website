@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalDocument, { A, P, UL, type LegalSectionData } from "@/components/legal/LegalDocument";
 import { brand } from "@/lib/site-content";
 
-const UPDATED = "12 November 2026";
+const UPDATED = "6 December 2026";
 const MAIL = brand.contactEmail;
 
 export const metadata: Metadata = {
@@ -58,6 +58,15 @@ const sections: LegalSectionData[] = [
             <strong className={strong}>Maps, routes and alerts can be wrong.</strong> Positions can
             be delayed or inaccurate, a phone can lose signal, and routes may ignore closed roads,
             weather or surface conditions. Use your own eyes and follow traffic laws and signs.
+          </li>
+          <li>
+            <strong className={strong}>
+              Companion displays are a second screen, not a safety device.
+            </strong>{" "}
+            The same rule applies: keep your attention on the road. A display, a watch or Android
+            Auto can lose its connection, show a turn or alert late, or not show it at all. Raising
+            an SOS from a display needs a second confirmation, and it only alerts the riders in your
+            ride.
           </li>
           <li>
             <strong className={strong}>You ride at your own risk.</strong> You are responsible for
