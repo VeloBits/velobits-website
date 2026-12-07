@@ -15,12 +15,22 @@ const SANS = "system-ui, sans-serif";
 const base = "block h-auto w-full";
 
 /** A left-turn arrow drawn in a 56 x 56 box at the origin. */
-function TurnArrow({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+function TurnArrow({
+  x,
+  y,
+  scale = 1,
+  color = LIME,
+}: {
+  x: number;
+  y: number;
+  scale?: number;
+  color?: string;
+}) {
   return (
     <g
       transform={`translate(${x} ${y}) scale(${scale})`}
       fill="none"
-      stroke={LIME}
+      stroke={color}
       strokeWidth="7"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -265,7 +275,11 @@ export function BikeDisplayPortrait({ className = "" }: { className?: string }) 
   );
 }
 
-/** A round watch face: the next turn, its distance and an alert on the rim. */
+/**
+ * A round watch face, after the real Wear OS screens: a lime disc with the arrow in ink, the
+ * distance as the headline and the road below it. An alert takes the screen on the real watch;
+ * here it sits as a small pill so the drawing shows both.
+ */
 export function WatchDisplay({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -285,18 +299,12 @@ export function WatchDisplay({ className = "" }: { className?: string }) {
         strokeOpacity="0.55"
         strokeWidth="2"
       />
-      <circle cx="130" cy="130" r="100" fill="#0f0f0e" />
-      <path
-        d="M130 36 A94 94 0 0 1 224 130"
-        stroke={LIME}
-        strokeWidth="5"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <TurnArrow x={102} y={72} />
+      <circle cx="130" cy="130" r="100" fill="#0a0a0a" />
+      <circle cx="130" cy="92" r="36" fill={LIME} />
+      <TurnArrow x={109} y={71} scale={0.75} color={INK} />
       <text
         x="130"
-        y="152"
+        y="158"
         textAnchor="middle"
         fontSize="26"
         fontWeight="800"
@@ -305,13 +313,13 @@ export function WatchDisplay({ className = "" }: { className?: string }) {
       >
         400 m
       </text>
-      <text x="130" y="170" textAnchor="middle" fontSize="11" fill={MUTED} fontFamily={SANS}>
-        Turn left
+      <text x="130" y="177" textAnchor="middle" fontSize="12" fill={MUTED} fontFamily={SANS}>
+        Turn left, Ring Road
       </text>
-      <rect x="82" y="184" width="96" height="22" rx="11" fill={LIME} />
+      <rect x="84" y="192" width="92" height="22" rx="11" fill={LIME} />
       <text
         x="130"
-        y="199"
+        y="207"
         textAnchor="middle"
         fontSize="10"
         fontWeight="800"

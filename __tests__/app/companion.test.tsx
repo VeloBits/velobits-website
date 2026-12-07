@@ -64,6 +64,8 @@ describe("Revon section: companion displays block", () => {
     const copy = JSON.stringify(revonCompanion);
     expect(copy).toMatch(/never sent to it/);
     expect(copy).toMatch(/saved places, bikes and ride history/);
+    expect(copy).toMatch(/already paired with your phone needs no code/);
+    expect(copy).toMatch(/already paired with your phone needs no code/);
     expect(copy).toMatch(/second confirmation/);
     expect(copy).not.toMatch(/voice|apple watch|carplay/i);
   });
@@ -100,6 +102,18 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toMatch(/watch app fetches nothing from the internet/);
     expect(t).not.toMatch(/or any other\s+server/);
     expect(t).toMatch(/Wearable Data Layer/);
+    expect(t).toMatch(/A watch is not paired inside Revon/);
+    expect(t).toMatch(/used as it is, with no code/);
+    expect(t).toMatch(/lists it under Connected devices\s+by itself/);
+    expect(t).toMatch(/Revon stores nothing about it/);
+    expect(t).toMatch(/map on a display is always OpenStreetMap/);
+    expect(t).toMatch(/Google.s map is never shown on a\s+display/);
+    expect(t).toMatch(/A watch is not paired inside Revon/);
+    expect(t).toMatch(/used as it is, with no code/);
+    expect(t).toMatch(/lists it under Connected devices\s+by itself/);
+    expect(t).toMatch(/Revon stores nothing about it/);
+    expect(t).toMatch(/map on a display is always OpenStreetMap/);
+    expect(t).toMatch(/Google.s map is never shown on a\s+display/);
     expect(t).toMatch(/Google services and follow\s+Google/);
     expect(t).toMatch(/Android Auto is the Revon phone app\s+drawn on your car or bike screen/);
   });

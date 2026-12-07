@@ -350,7 +350,7 @@ export const revonCompanion = {
       id: "watch",
       icon: "watch",
       title: "Watch",
-      body: "The next turn and alerts on a Wear OS watch, paired to your phone.",
+      body: "The next turn and alerts on a Wear OS watch that is already paired with your phone.",
     },
     {
       id: "auto",
@@ -363,7 +363,7 @@ export const revonCompanion = {
     {
       icon: "bluetooth",
       title: "Pair once",
-      body: "Pair a phone or tablet once with a six-digit code shown on both screens. After that, they find each other.",
+      body: "Pair a phone or tablet once with a six-digit code shown on both screens. A watch already paired with your phone needs no code.",
     },
     {
       icon: "lock",

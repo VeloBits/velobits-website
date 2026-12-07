@@ -221,11 +221,15 @@ const sections: LegalSectionData[] = [
         </P>
         <P>
           Your phone and RevonCompanion talk over Bluetooth, encrypted between the two devices after
-          you confirm the same six-digit code on both screens. The name and password of the private
-          Wi-Fi link travel over that encrypted Bluetooth link. A watch is paired with your phone
-          through Google&apos;s Wearable Data Layer, and Android Auto is drawn by the phone app on
-          the car or bike screen. Those two are Google services and follow Google&apos;s own terms
-          and privacy policy.
+          you confirm the same six-digit code on both screens; that is how a phone or tablet is
+          paired, once. The name and password of the private Wi-Fi link travel over that encrypted
+          Bluetooth link. A watch is not paired inside Revon: a watch you have paired with your phone
+          in the system is used as it is, with no code, your phone lists it under Connected devices
+          by itself, and Revon stores nothing about it. The phone and watch talk through
+          Google&apos;s Wearable Data Layer, and Android Auto is drawn by the phone app on the car or
+          bike screen. Those two are Google services and follow Google&apos;s own terms and privacy
+          policy. The map on a display is always OpenStreetMap; Google&apos;s map is never shown on a
+          display.
         </P>
         <P>
           A display keeps the pairing (your phone&apos;s ID and name, a key and the date) in the
