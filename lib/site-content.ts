@@ -318,3 +318,62 @@ export const updateTypeMeta: Record<UpdateType, { label: string }> = {
   update: { label: "Update" },
   fix: { label: "Bug Fix" },
 };
+
+// ── Revon companion displays (coming soon) ───────────────────────
+// Marketing wording for the second-screen feature. Only what the protocol does today: a
+// paired display shows the phone's navigation and alerts; the phone stays in charge.
+export type CompanionDevice = {
+  id: "bike-landscape" | "bike-portrait" | "watch" | "auto";
+  icon: string;
+  title: string;
+  body: string;
+};
+
+export const revonCompanion = {
+  eyebrow: "Coming soon",
+  title: "Your ride on a second screen",
+  lede: "Mount a spare phone or tablet on the handlebars, glance at your wrist, or use the screen in your car. Revon's companion displays show the next turn and every alert from your phone, so the phone can stay in your pocket.",
+  devices: [
+    {
+      id: "bike-landscape",
+      icon: "tablet",
+      title: "Bike display, landscape",
+      body: "A spare phone or tablet on the handlebars with the next turn, the map and your riders.",
+    },
+    {
+      id: "bike-portrait",
+      icon: "phone",
+      title: "Bike display, portrait",
+      body: "A phone held upright on the handlebars: the next turn on top, the map below it.",
+    },
+    {
+      id: "watch",
+      icon: "watch",
+      title: "Watch",
+      body: "The next turn and alerts on a Wear OS watch that is already paired with your phone.",
+    },
+    {
+      id: "auto",
+      icon: "car",
+      title: "Android Auto",
+      body: "Revon on your car's Android Auto screen, with spoken alerts.",
+    },
+  ] as CompanionDevice[],
+  notes: [
+    {
+      icon: "bluetooth",
+      title: "Pair once",
+      body: "Pair a phone or tablet once with a six-digit code shown on both screens. A watch already paired with your phone needs no code.",
+    },
+    {
+      icon: "lock",
+      title: "Private by design",
+      body: "A display has no account and never signs in. Your Medical ID, phone numbers, saved places, bikes and ride history are never sent to it.",
+    },
+    {
+      icon: "shield",
+      title: "You stay in control",
+      body: "Your phone runs the ride. Turn display commands off on the phone, and an SOS from a display always needs a second confirmation.",
+    },
+  ],
+};

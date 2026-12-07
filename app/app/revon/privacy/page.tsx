@@ -8,7 +8,7 @@ import LegalDocument, {
 } from "@/components/legal/LegalDocument";
 import { brand } from "@/lib/site-content";
 
-const UPDATED = "12 November 2026";
+const UPDATED = "6 December 2026";
 const MAIL = brand.contactEmail;
 
 export const metadata: Metadata = {
@@ -29,7 +29,8 @@ const sections: LegalSectionData[] = [
           Revon is a group motorcycle ride app made by Velobits (&quot;Velobits&quot;,
           &quot;we&quot;, &quot;us&quot;). This policy explains what the Revon mobile app collects,
           why, who it is shared with and what control you have. It covers the Revon app on Android
-          and iOS only. The Velobits website and FixMyText have their own policies (see section 11).
+          and iOS and, as they are released, its companion displays (see section 4). The Velobits
+          website and FixMyText have their own policies (see section 11).
         </P>
         <P>
           Questions or requests: <A href={`mailto:${MAIL}`}>{MAIL}</A>.
@@ -77,6 +78,11 @@ const sections: LegalSectionData[] = [
               "Your account in Firebase Realtime Database, and a copy on your phone",
             ],
             [
+              "Paired displays (coming soon): for each display you pair, its name, an ID, a key created when you pair, the date, and your preferences for that display.",
+              "So your phone recognises your own display and sends it your ride.",
+              "Your phone only: not on your account and not on our servers. The display keeps its own copy of the pairing.",
+            ],
+            [
               "Bike model suggestions: if you add a bike that is not in the list, the brand and model name you typed. Nothing else about the bike is sent: not the vehicle number, registration number or photo. The suggestion is stored with your account ID and the time you sent it, so abuse can be traced and the entry removed with your account.",
               "So the model can be reviewed and added to the shared bike list for all riders.",
               "A review queue in Firebase Realtime Database. Once approved, the brand and model name can appear in the bike list shown to every rider, without your account ID.",
@@ -97,7 +103,7 @@ const sections: LegalSectionData[] = [
               "Your account in Firebase Realtime Database, and a copy on your phone",
             ],
             [
-              "Precise location, including speed and heading, while you use Revon. During a group ride this continues in the background, and your phone shows a notification or indicator while it does.",
+              "Precise location, including speed and heading, while you use Revon. During a group ride this continues in the background, and so does a solo ride while a companion display is connected, so the display keeps working with the phone locked. A solo ride without a display does not use background location. Your phone shows a notification or indicator while it does.",
               "To show you on the group map, work out who is ahead or behind, detect a missed turn and arrival, and navigate.",
               "Firebase Realtime Database for group rides. For solo rides it is used on your phone and saved to your ride history.",
             ],
@@ -131,9 +137,10 @@ const sections: LegalSectionData[] = [
         </P>
         <P>
           Revon does not read your contacts or microphone, does not use an advertising ID, and does
-          not include advertising, analytics or crash-reporting software. The app asks permission
-          before it uses location, camera, photos or notifications, and you can withdraw each in
-          your phone settings.
+          not include advertising, analytics or crash-reporting software. The companion apps for
+          displays have none of these in this release either. The app asks permission before it uses
+          location, camera, photos or notifications, and you can withdraw each in your phone
+          settings.
         </P>
       </>
     ),
@@ -185,6 +192,79 @@ const sections: LegalSectionData[] = [
           with abuse), and if approved they become part of the bike list that every rider sees.
         </P>
         <P>
+          <strong className="text-foreground">Companion displays (coming soon).</strong> A display
+          you pair with your phone, such as a spare phone or tablet on your bike, a watch or Android
+          Auto, shows your ride on a second screen. What it receives depends on its screen size.
+          Every display gets the next turn (the manoeuvre, the instruction and the distance), the
+          navigation state and destination name, your display name, your units, theme and clock
+          settings, and every alert your phone shows: SOS and its kind, hazards, hand signals,
+          heads-ups, status changes, and riders joining and leaving. Phone-sized and larger screens
+          add the turn after, distance and time left, arrival time and your speed. They also get
+          your position and heading, the route line, and the names, colours, statuses and positions
+          of the other riders in your ride, so they can draw the map; a phone-sized display that
+          draws no map shows how many riders are ahead and behind instead. Tablet-sized screens also
+          get where an alert happened. Android Auto is the Revon phone app drawn on your car or bike
+          screen, so it shows what the phone shows. A display never receives your Medical ID, phone
+          numbers, email address, account ID, sign-in details, ride history, saved places or bike
+          details.
+        </P>
+        <P>
+          A display has no account and never signs in: pairing takes its place. The RevonCompanion
+          and watch apps never contact a Velobits server, and have no analytics or crash reporting
+          in this release. RevonCompanion fetches one thing from the internet: map tiles, and only
+          when the device has a connection. It asks the OpenStreetMap tile provider that Revon uses
+          (see section 5) for the tiles of the area on screen, and that provider sees the
+          device&apos;s IP address and which tiles it asks for, as it does for your phone. Without a
+          connection your phone passes the tiles on over a private Wi-Fi link that it opens between
+          the two devices, and the display contacts nobody. The watch app fetches nothing from the
+          internet.
+        </P>
+        <P>
+          Your phone and RevonCompanion talk over Bluetooth, encrypted between the two devices after
+          you confirm the same six-digit code on both screens; that is how a phone or tablet is
+          paired, once. The name and password of the private Wi-Fi link travel over that encrypted
+          Bluetooth link. A watch is not paired inside Revon: a watch you have paired with your phone
+          in the system is used as it is, with no code, your phone lists it under Connected devices
+          by itself, and Revon stores nothing about it. The phone and watch talk through
+          Google&apos;s Wearable Data Layer, and Android Auto is drawn by the phone app on the car or
+          bike screen. Those two are Google services and follow Google&apos;s own terms and privacy
+          policy. The map on a display is always OpenStreetMap; Google&apos;s map is never shown on a
+          display.
+        </P>
+        <P>
+          A display keeps the pairing (your phone&apos;s ID and name, a key and the date) in the
+          system&apos;s secure storage. The ride is held in memory only and is gone when the app
+          closes, and a display keeps no ride log. Your phone keeps the list of paired displays (ID,
+          name, key, date and your preferences for each); it is not on your account or on a server.
+          A display can send commands to your phone, and each acts exactly as the same button on the
+          phone does: report a hazard, send a hand signal, heads-up or all OK, set your status, ask
+          for a hand, mute, ask how far or for the next turn, and raise or clear an SOS. An SOS from
+          a display needs a second confirmation by touch or a button, never by voice alone, and it
+          opens your phone&apos;s SOS screen. You can turn commands from displays off on your phone.
+          Remove a pairing with Logout on the display or by removing the device on your phone, and
+          each tells the other to forget it.
+        </P>
+        <P>
+          <strong className="text-foreground">Voice commands (coming soon).</strong> RevonCompanion
+          on Android and iOS, but not on watches, will let you speak commands. The microphone is
+          used only while you hold or tap the talk button, for a few seconds. Speech is recognised
+          on the device: the app refuses network recognition, and uses a model bundled with the app
+          where the system has no on-device recogniser. Audio is not recorded, stored or sent
+          anywhere, and only the recognised command goes to your phone.
+        </P>
+        <P>
+          <strong className="text-foreground">Permissions we expect.</strong> Revon on Android:
+          Nearby devices (Bluetooth scan and connect) to find a paired display, a connected-device
+          foreground service to keep the link alive with the phone locked, background location
+          (already used for group rides) for navigation on a display with the phone locked, and
+          Android Auto navigation access. RevonCompanion: on Android, Nearby devices (Bluetooth
+          advertise and connect); on iOS, Bluetooth; and on both, the microphone and speech
+          recognition for voice commands. The watch app needs nothing beyond the Data Layer.
+          RevonCompanion asks for no location, contacts, storage or camera access, and uses the
+          internet only for map tiles and Wi-Fi to join your phone&apos;s local link. This is the
+          list we expect today, and your phone shows what each app asks for.
+        </P>
+        <P>
           <strong className="text-foreground">Invite links and QR codes.</strong> An invite contains
           only the ride code, in a link like https://revon.velobits.dev/join/CODE or in a QR code
           that holds the same link. Anyone who has it can ask to join an unlocked ride and will then
@@ -224,6 +304,11 @@ const sections: LegalSectionData[] = [
               "OpenStreetMap services (map tiles from OpenFreeMap, search from Photon, routing from Valhalla or OSRM, nearby places from Overpass)",
               "The same jobs when you choose the OpenStreetMap map source. These are public servers run by third parties.",
               "Map views, your search text, coordinates and route requests, plus your IP address.",
+            ],
+            [
+              "Google (Wear OS Data Layer, Android Auto)",
+              "Carry the link between your phone and a paired watch, and show Revon on a car or bike screen.",
+              "What your phone sends to a watch or shows on the screen, as described in section 4. Google's own terms and privacy policy apply to those services.",
             ],
             [
               "Expo (EAS Update)",
@@ -279,6 +364,11 @@ const sections: LegalSectionData[] = [
           </strong>{" "}
           kept on your account until you remove them or delete your account. Deleting your account
           through the deletion request deletes them too.
+        </li>
+        <li>
+          <strong className="text-foreground">Paired displays:</strong> the list of displays is kept
+          on your phone until you remove a pairing or uninstall Revon. A display holds your ride in
+          memory only, and it is gone when the display app closes.
         </li>
         <li>
           <strong className="text-foreground">Bike model suggestions:</strong> a suggestion waiting
@@ -399,6 +489,16 @@ const sections: LegalSectionData[] = [
               "App activity",
               "Ride history, rides you join, SOS alerts, hand signals, app settings, and the brand and model of a bike you suggest for the shared list.",
               "Ride history is private to your account. A suggested bike model, with nothing else about the bike, may be added to a list every rider sees.",
+            ],
+            [
+              "Nearby devices (coming soon)",
+              "A Bluetooth connection to a display you pair.",
+              "Stays between your phone and your own display. Not sent to our servers. A display may fetch map tiles from the OpenStreetMap tile provider.",
+            ],
+            [
+              "Voice commands (coming soon)",
+              "A few seconds of speech while you hold or tap the talk button in RevonCompanion.",
+              "Recognised on the device. Audio is not recorded, stored or sent. Only the recognised command goes to your phone.",
             ],
             [
               "Not collected",
