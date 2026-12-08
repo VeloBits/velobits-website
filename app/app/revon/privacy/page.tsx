@@ -264,16 +264,16 @@ const sections: LegalSectionData[] = [
           on your phone only. An SOS from a display needs a second confirmation by touch or a
           button, never by voice alone, and it opens your phone&apos;s SOS screen. On RevonCompanion
           and on a watch that touch is three quick taps on the screen, not on a button and not on an
-          alert (a tap on an alert, such as another rider&apos;s SOS, only closes it), followed by a five
-          second countdown that you can cancel. When the countdown starts, the display asks your
-          phone whether an SOS can be sent; your phone only answers yes or no and alerts nobody. If
-          you do not cancel, the display confirms when the countdown ends, and only then does your
-          phone alert your group and open its SOS screen, as if you had started the SOS there.
-          Cancelling sends nothing more. Nothing but that request and its confirmation leaves the
-          display: no location and no sound. Your phone refuses it when you are not in a group ride,
-          when another phone is sharing the ride, or when commands from displays are turned off, and
-          the display then says that the SOS was not sent. You can turn commands from displays off
-          on your phone.
+          alert (a tap on an alert, such as another rider&apos;s SOS, only closes it), followed by a
+          five second countdown that you can cancel. When the countdown starts, the display asks
+          your phone whether an SOS can be sent; your phone only answers yes or no and alerts
+          nobody. If you do not cancel, the display confirms when the countdown ends, and only then
+          does your phone alert your group and open its SOS screen, as if you had started the SOS
+          there. Cancelling sends nothing more. Nothing but that request and its confirmation leaves
+          the display: no location and no sound. Your phone refuses it when you are not in a group
+          ride, when another phone is sharing the ride, or when commands from displays are turned
+          off, and the display then says that the SOS was not sent. You can turn commands from
+          displays off on your phone.
         </P>
         <P>
           Remove a pairing with Logout on the display or with Remove device on your phone, in
@@ -300,15 +300,17 @@ const sections: LegalSectionData[] = [
           device, uses it only to find and connect to RevonCompanion, and does not use Bluetooth to
           work out your location. On Android 11 and earlier there is no Nearby devices permission,
           and the system uses the location permission for a Bluetooth search instead.
-          RevonCompanion: on Android, Nearby devices (Bluetooth advertise and connect), internet and
-          network state (for map tiles only) and vibration; Bluetooth on iOS, with the iOS app
-          (planned); and on both, the microphone and speech recognition, with voice commands
-          (planned). The watch app asks for internet and network state (for map tiles only),
-          vibration (so you feel an alert) and a wake lock (so the screen stays on while a ride or
-          an invite is shown). RevonCompanion asks for no location, contacts, storage or camera
-          access and cannot draw over other apps. It uses the internet only for map tiles, and Wi-Fi
-          only to join your phone&apos;s local link once that is added (planned). This is the list
-          we expect today, and your phone shows what each app asks for.
+          RevonCompanion: on Android, Nearby devices (Bluetooth advertise and connect), internet,
+          network state and Wi-Fi state (for map tiles only), vibration, and biometric permissions
+          that a library declares and the app does not use (the RevonCompanion Privacy Policy has
+          the full list); Bluetooth on iOS, with the iOS app (planned); and on both, the microphone
+          and speech recognition, with voice commands (planned). The watch app asks for internet and
+          network state (for map tiles only), vibration (so you feel an alert) and a wake lock (so
+          the screen stays on while a ride or an invite is shown). RevonCompanion asks for no
+          location, contacts, storage or camera access and cannot draw over other apps. It uses the
+          internet only for map tiles, and Wi-Fi only to join your phone&apos;s local link once that
+          is added (planned). This is the list we expect today, and your phone shows what each app
+          asks for.
         </P>
         <P>
           <strong className="text-foreground">Invite links and QR codes.</strong> An invite contains

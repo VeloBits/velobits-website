@@ -75,6 +75,10 @@ describe("RevonCompanion privacy policy", () => {
     );
     expect(t).toMatch(/core library by itself collects nothing and contacts nobody/);
     expect(t).toMatch(/The Wear OS app has no Firebase in it/);
+    expect(t).toMatch(/Internet access, network state and Wi-Fi state/);
+    expect(t).toMatch(/Biometric and fingerprint/);
+    expect(t).toMatch(/the older Bluetooth and Bluetooth admin permissions stand in for it/);
+    expect(t).toMatch(/Only Nearby devices makes the system ask you anything/);
     expect(t).toMatch(/When it starts, the display asks your phone whether an SOS can be sent/);
     expect(t).toMatch(/only then is the SOS raised on your phone/);
     expect(t).toContain("never from voice");

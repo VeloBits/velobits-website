@@ -191,6 +191,7 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toMatch(/from the moment you pick a companion display with Cast until the cast ends/);
     expect(t).toMatch(/stays on while the link to that display is down/);
     expect(t).toMatch(/not on a button and not on an alert/);
+    expect(t).toMatch(/Wi-Fi state \(for map tiles only\), vibration, and biometric permissions/);
   });
 
   it("keeps the section numbers its cross references use", () => {

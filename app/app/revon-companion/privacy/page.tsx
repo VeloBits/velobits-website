@@ -204,20 +204,30 @@ const sections: LegalSectionData[] = [
           head={["Permission or capability", "What it is used for"]}
           rows={[
             [
-              "Nearby devices (Bluetooth advertise and connect), on Android 12 and later. Asked for when the app starts. If you refuse, the Pair screen says why it is needed and has an Allow Bluetooth button. On Android 11 and earlier, Android grants Bluetooth access when the app is installed.",
+              "Nearby devices (Bluetooth advertise and connect), on Android 12 and later. Asked for when the app starts. If you refuse, the Pair screen says why it is needed and has an Allow Bluetooth button. On Android 11 and earlier, the older Bluetooth and Bluetooth admin permissions stand in for it, and Android grants them when the app is installed.",
               "To be found by your phone and to carry the link to it. The display only advertises: it never scans for other devices, and Bluetooth is never used to work out where the display is.",
             ],
-            ["Internet access", "Map tiles only."],
+            [
+              "Internet access, network state and Wi-Fi state",
+              "Map tiles only. Wi-Fi state is declared by the map library, which reads whether the device is online; the app reads nothing else from it.",
+            ],
             ["Vibration", "The display vibrates when an SOS arrives."],
             ["Keeping the screen on", "The screen stays awake while the ride is shown."],
             ["The system's secure storage", "To keep the pairing key."],
+            [
+              "Biometric and fingerprint",
+              "Not used. Declared by the library behind the device's secure storage: the pairing key is read with no fingerprint or face prompt, and the app never shows one. They will be removed from the app once that is tested on a device.",
+            ],
           ]}
         />
         <P>
-          RevonCompanion for Android asks for no location, contacts, storage or camera permission.
-          The location and storage permissions that its map and app libraries declare are removed
-          from the app on purpose. It does not read the device&apos;s own position: the position on
-          its map is the one your phone sends.
+          These are all the permissions the app declares, read from the built app, apart from one
+          that Android&apos;s own libraries add and that only the app itself can hold. Only Nearby
+          devices makes the system ask you anything. RevonCompanion for Android asks for no
+          location, contacts, storage or camera permission, and cannot draw over other apps. The
+          location and storage permissions that its map and app libraries declare are removed from
+          the app on purpose. It does not read the device&apos;s own position: the position on its
+          map is the one your phone sends.
         </P>
         <P>
           Voice commands are planned and are not in this version, so the app does not use the
