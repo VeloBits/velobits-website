@@ -19,7 +19,8 @@ import { revonCompanion, type CompanionDevice } from "@/lib/site-content";
  * It advances on its own while it is on screen, pauses while the pointer or keyboard focus is
  * inside it, and never advances for visitors who prefer reduced motion (they still get the tabs).
  */
-const INTERVAL_MS = 4200;
+// Each device stays about 1.8 s after its 1 s morph settles.
+const INTERVAL_MS = 2800;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (onChange: () => void) => {
@@ -148,6 +149,7 @@ export default function CompanionShowcase() {
     <div
       ref={rootRef}
       className="cmp-root"
+      style={{ "--cmp-interval": `${INTERVAL_MS}ms` } as React.CSSProperties}
       data-playing={playing ? "true" : "false"}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}

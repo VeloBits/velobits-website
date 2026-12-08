@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { act } from "react";
+import { describe, it, expect, vi } from "vitest";
 import Revon from "@/components/sections/Revon";
 import PrivacyPage from "../../app/app/revon/privacy/page";
 import TermsPage from "../../app/app/revon/terms/page";
@@ -55,6 +56,32 @@ describe("Revon section: companion displays", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Android Auto/i }));
     expect(stage().getAttribute("data-device")).toBe("auto");
     expect(stage().querySelector(".cmp-banner")?.textContent).toMatch(/^SOS/);
+  });
+
+  it("switches device on its own every 2.8 seconds while on screen", () => {
+    vi.useFakeTimers();
+    try {
+      render(<Revon />);
+      // The test IntersectionObserver reports "on screen" on a zero-delay timer: let it land.
+      act(() => {
+        vi.advanceTimersByTime(0);
+      });
+      expect(stage().getAttribute("data-device")).toBe("bike-landscape");
+      act(() => {
+        vi.advanceTimersByTime(2700);
+      });
+      expect(stage().getAttribute("data-device")).toBe("bike-landscape");
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      expect(stage().getAttribute("data-device")).toBe("bike-portrait");
+      act(() => {
+        vi.advanceTimersByTime(2800);
+      });
+      expect(stage().getAttribute("data-device")).toBe("watch");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("moves between tabs with the arrow keys", () => {

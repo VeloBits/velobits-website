@@ -1760,7 +1760,8 @@ html[data-embed] .legal-doc {
   background: var(--accent-fill);
   transform-origin: left;
   transform: scaleX(0);
-  animation: cmp-progress 4200ms linear forwards;
+  /* The same interval as the autoplay timer, set on .cmp-root by the component. */
+  animation: cmp-progress var(--cmp-interval, 2800ms) linear forwards;
 }
 .cmp-root[data-playing="false"] .cmp-tab-progress {
   display: none;
