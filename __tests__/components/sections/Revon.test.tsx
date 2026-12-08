@@ -50,16 +50,15 @@ describe("Revon", () => {
     );
   });
 
-  it("links to the privacy policy and the waitlist", () => {
+  it("links to the Revon and RevonCompanion policies and the waitlist", () => {
     render(<Revon />);
-    expect(screen.getByRole("link", { name: /privacy policy/i })).toHaveAttribute(
-      "href",
-      "/app/revon/privacy"
-    );
-    expect(screen.getByRole("link", { name: /terms of service/i })).toHaveAttribute(
-      "href",
-      "/app/revon/terms"
-    );
+    const hrefs = (name: RegExp) =>
+      screen.getAllByRole("link", { name }).map((a) => a.getAttribute("href"));
+    expect(hrefs(/privacy policy/i)).toEqual([
+      "/app/revon-companion/privacy",
+      "/app/revon/privacy",
+    ]);
+    expect(hrefs(/terms of service/i)).toEqual(["/app/revon-companion/terms", "/app/revon/terms"]);
     expect(screen.getByRole("link", { name: /Join the Revon Waitlist/i })).toHaveAttribute(
       "href",
       "#waitlist"

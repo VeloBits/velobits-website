@@ -8,7 +8,7 @@ import LegalDocument, {
 } from "@/components/legal/LegalDocument";
 import { brand } from "@/lib/site-content";
 
-const UPDATED = "4 November 2026";
+const UPDATED = "8 December 2026";
 const MAIL = brand.contactEmail;
 const SITE = brand.domain.replace("https://", "");
 const strong = "text-foreground";
@@ -36,6 +36,10 @@ const sections: LegalSectionData[] = [
           <li>
             <strong className={strong}>Revon</strong> (the group motorcycle ride app):{" "}
             <A href="/app/revon/privacy">Revon Privacy Policy</A>.
+          </li>
+          <li>
+            <strong className={strong}>RevonCompanion</strong> (the second screen for Revon):{" "}
+            <A href="/app/revon-companion/privacy">RevonCompanion Privacy Policy</A>.
           </li>
           <li>
             <strong className={strong}>FixMyText</strong> (

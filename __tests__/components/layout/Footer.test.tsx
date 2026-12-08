@@ -57,6 +57,14 @@ describe("Footer", () => {
       "/app/revon/delete-account"
     );
     expect(screen.getByText("Cookie Policy")).toHaveAttribute("href", "/legal/cookies");
+    expect(screen.getByText("RevonCompanion Privacy Policy")).toHaveAttribute(
+      "href",
+      "/app/revon-companion/privacy"
+    );
+    expect(screen.getByText("RevonCompanion Terms of Service")).toHaveAttribute(
+      "href",
+      "/app/revon-companion/terms"
+    );
     expect(screen.getByText("Payment Policy")).toHaveAttribute("href", "/legal/payments");
   });
 

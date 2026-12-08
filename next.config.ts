@@ -59,6 +59,11 @@ const nextConfig: NextConfig = {
         source: "/app/revon/:path*",
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
       },
+      // RevonCompanion's legal pages are the same kind of document, with the same ?embed=1 mode.
+      {
+        source: "/app/revon-companion/:path*",
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
+      },
       {
         source: "/legal/:path*",
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],

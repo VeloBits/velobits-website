@@ -22,6 +22,8 @@ export default function Footer() {
       { label: "Revon Privacy Policy", href: "/app/revon/privacy" },
       { label: "Revon Terms of Service", href: "/app/revon/terms" },
       { label: "Revon Account Deletion", href: "/app/revon/delete-account" },
+      { label: "RevonCompanion Privacy Policy", href: "/app/revon-companion/privacy" },
+      { label: "RevonCompanion Terms of Service", href: "/app/revon-companion/terms" },
       { label: "Cookie Policy", href: "/legal/cookies" },
       { label: "Payment Policy", href: "/legal/payments" },
     ],

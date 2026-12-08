@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalDocument, { A, P, UL, type LegalSectionData } from "@/components/legal/LegalDocument";
 import { brand } from "@/lib/site-content";
 
-const UPDATED = "6 December 2026";
+const UPDATED = "8 December 2026";
 const MAIL = brand.contactEmail;
 
 export const metadata: Metadata = {
@@ -63,10 +63,12 @@ const sections: LegalSectionData[] = [
             <strong className={strong}>
               Companion displays are a second screen, not a safety device.
             </strong>{" "}
-            The same rule applies: keep your attention on the road. A display, a watch or Android
-            Auto can lose its connection, show a turn or alert late, or not show it at all. Raising
-            an SOS from a display needs a second confirmation, and it only alerts the riders in your
-            ride.
+            The same rule applies: keep your attention on the road. Set a display up and mount it
+            securely before you ride, and do not operate it while you are moving. A display, a watch
+            or Android Auto can lose its connection, show a turn or alert late, or not show it at
+            all. Raising an SOS from a display needs a second confirmation, and it only alerts the
+            riders in your ride. The RevonCompanion app has its own{" "}
+            <A href="/app/revon-companion/terms">Terms of Service</A>.
           </li>
           <li>
             <strong className={strong}>You ride at your own risk.</strong> You are responsible for

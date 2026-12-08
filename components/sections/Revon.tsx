@@ -120,6 +120,23 @@ export default function Revon() {
               </li>
             ))}
           </ul>
+          <p className="reveal mt-6 text-[0.8rem] text-subtle">
+            RevonCompanion has its own{" "}
+            <Link
+              href="/app/revon-companion/privacy"
+              className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+            >
+              privacy policy
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/app/revon-companion/terms"
+              className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+            >
+              terms of service
+            </Link>
+            .
+          </p>
         </div>
 
         {/* Built for riders */}

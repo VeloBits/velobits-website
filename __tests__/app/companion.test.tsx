@@ -127,7 +127,8 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toMatch(/To draw the map, displays also get your position and heading/);
     expect(t).toMatch(/Phone-sized and\s+larger screens add the turn after and your speed/);
     expect(t).toMatch(/a phone-sized display that draws no\s+map shows how many riders/);
-    expect(t).toMatch(/Tablet-sized screens also get where\s+an alert happened/);
+    expect(t).toMatch(/Any display that draws the map also gets where an alert happened/);
+    expect(t).not.toMatch(/Tablet-sized screens also get where/);
     expect(t).toMatch(
       /never receives your Medical ID, phone numbers,\s+email address, account ID, sign-in details, ride history, saved places or bike details/
     );
@@ -158,9 +159,30 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toContain("Voice commands (coming soon)");
     expect(t).toMatch(/Audio is not recorded, stored or sent anywhere/);
     expect(t).toContain("Permissions we expect");
-    expect(t).toMatch(/The watch app asks only for internet access, for map tiles/);
+    expect(t).toMatch(
+      /The watch app asks for internet and network state \(for map tiles only\), vibration/
+    );
+    expect(t).toMatch(
+      /foreground service to keep the link alive with the phone locked \(planned\)/
+    );
+    expect(t).not.toMatch(/A phone with no paired display never searches/);
     expect(t).toMatch(/asks for no location, contacts, storage or camera access/);
     expect(t).not.toMatch(/Apple Watch|Live Activity/);
+  });
+
+  it("follows DATA.md on casting, the watch invite, SOS by three taps and the planned Wi-Fi link", () => {
+    const t = text();
+    expect(t).toMatch(/until you tap Cast in Revon and pick that device/);
+    expect(t).toMatch(
+      /the watch does not store them, and RevonCompanion on a phone or tablet never receives them/
+    );
+    expect(t).toMatch(/If you do not cancel, the display asks your phone to raise the SOS/);
+    expect(t).not.toMatch(/as the countdown starts/);
+    expect(t).toMatch(/when another phone is sharing the ride/);
+    expect(t).toMatch(/Nothing but the request leaves the display/);
+    expect(t).toMatch(/private Wi-Fi link between the two devices is planned/);
+    expect(t).toMatch(/It does not affect a watch/);
+    expect(t).toMatch(/riders who do not cast, are never asked for it/);
   });
 
   it("keeps the section numbers its cross references use", () => {
