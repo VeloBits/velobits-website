@@ -41,7 +41,11 @@ const sections: LegalSectionData[] = [
         </P>
         <P>
           RevonCompanion has no account and you never sign in to it. It never contacts a Velobits
-          server, and it contains no advertising, analytics or crash-reporting software.
+          server, and it contains no advertising, analytics or crash-reporting software. Its Android
+          build carries the configuration of its own Firebase project and Firebase&apos;s core
+          library, but no Firebase product: no Analytics, no Crashlytics, no Messaging, nothing
+          else. The core library by itself collects nothing and contacts nobody, and this policy
+          will change before any Firebase product is added. The Wear OS app has no Firebase in it.
         </P>
         <P>
           Questions or requests: <A href={`mailto:${MAIL}`}>{MAIL}</A>.
@@ -130,13 +134,14 @@ const sections: LegalSectionData[] = [
         <P>
           <strong className={strong}>SOS from a display.</strong> Raising an SOS is the one thing
           you can ask your phone to do from RevonCompanion in this version. Tap three times quickly
-          in one place on the screen while the display is connected to your phone. A five second
-          countdown follows. When it starts, the display asks your phone whether an SOS can be sent;
-          your phone only answers yes or no and alerts nobody. Cancel stops the countdown and sends
-          nothing more. If you do not cancel, the display confirms when the countdown ends, and only
-          then is the SOS raised on your phone as if you had started it there: it alerts the riders
-          in your group ride and opens your phone&apos;s SOS screen. As with an SOS started on the
-          phone, the riders in your ride can see your Medical ID while it is active, as the{" "}
+          in one place on the screen, not on a button and not on an alert, while the display is
+          connected to your phone. A five second countdown follows. When it starts, the display asks
+          your phone whether an SOS can be sent; your phone only answers yes or no and alerts
+          nobody. Cancel stops the countdown and sends nothing more. If you do not cancel, the
+          display confirms when the countdown ends, and only then is the SOS raised on your phone as
+          if you had started it there: it alerts the riders in your group ride and opens your
+          phone&apos;s SOS screen. As with an SOS started on the phone, the riders in your ride can
+          see your Medical ID while it is active, as the{" "}
           <A href="/app/revon/privacy">Revon Privacy Policy</A> describes. Nothing but that request
           and its confirmation leaves the display: no location and no sound. An SOS always starts
           from a touch, never from voice.
@@ -144,8 +149,8 @@ const sections: LegalSectionData[] = [
         <P>
           Your phone refuses an SOS from a display when you are not in a group ride, when another
           phone is sharing the ride, or when commands from displays are turned off in Revon, and the
-          display then says that the SOS was not sent. Tapping an alert only hides it on that
-          screen.
+          display then says that the SOS was not sent. Tapping an alert, such as another
+          rider&apos;s SOS, only closes that alert.
         </P>
       </>
     ),
@@ -537,7 +542,7 @@ const sections: LegalSectionData[] = [
             [
               "Not used",
               "Location, contacts, storage and camera permissions. Advertising, analytics and crash reporting.",
-              "RevonCompanion has no ads and no payments. The microphone is not used in this version: voice commands are planned, see section 5.",
+              "RevonCompanion has no ads and no payments. The Android build includes Firebase&apos;s core library with no Firebase product, which collects nothing. The microphone is not used in this version: voice commands are planned, see section 5.",
             ],
             [
               "Security and control",

@@ -188,6 +188,9 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toMatch(/private Wi-Fi link between the two devices is planned/);
     expect(t).toMatch(/It does not affect a watch/);
     expect(t).toMatch(/riders who do not cast, are never asked for it/);
+    expect(t).toMatch(/from the moment you pick a companion display with Cast until the cast ends/);
+    expect(t).toMatch(/stays on while the link to that display is down/);
+    expect(t).toMatch(/not on a button and not on an alert/);
   });
 
   it("keeps the section numbers its cross references use", () => {

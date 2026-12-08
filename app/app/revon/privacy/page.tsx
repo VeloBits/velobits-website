@@ -103,7 +103,7 @@ const sections: LegalSectionData[] = [
               "Your account in Firebase Realtime Database, and a copy on your phone",
             ],
             [
-              "Precise location, including speed and heading, while you use Revon. During a group ride this continues in the background, and so does a solo ride while you have cast it to a connected companion display, so the display keeps working with the phone locked. Riders without a display, and riders who do not cast, are never asked for it. Your phone shows a notification or indicator while it does.",
+              "Precise location, including speed and heading, while you use Revon. During a group ride this continues in the background, and so does a solo ride from the moment you pick a companion display with Cast until the cast ends (Stop casting, or closing the ride view), so the display keeps working with the phone locked. It stays on while the link to that display is down, because Android does not let Revon start it again from the background. Riders without a display, and riders who do not cast, are never asked for it. Your phone shows a notification or indicator while it does.",
               "To show you on the group map, work out who is ahead or behind, detect a missed turn and arrival, and navigate.",
               "Firebase Realtime Database for group rides. For solo rides it is used on your phone and saved to your ride history.",
             ],
@@ -263,16 +263,17 @@ const sections: LegalSectionData[] = [
           SOS. In this release an SOS is the only one a display has a control for; the others exist
           on your phone only. An SOS from a display needs a second confirmation by touch or a
           button, never by voice alone, and it opens your phone&apos;s SOS screen. On RevonCompanion
-          and on a watch that touch is three quick taps on the screen, followed by a five second
-          countdown that you can cancel. When the countdown starts, the display asks your phone
-          whether an SOS can be sent; your phone only answers yes or no and alerts nobody. If you do
-          not cancel, the display confirms when the countdown ends, and only then does your phone
-          alert your group and open its SOS screen, as if you had started the SOS there. Cancelling
-          sends nothing more. Nothing but that request and its confirmation leaves the display: no
-          location and no sound. Your phone refuses it when you are not in a group ride, when
-          another phone is sharing the ride, or when commands from displays are turned off, and the
-          display then says that the SOS was not sent. You can turn commands from displays off on
-          your phone.
+          and on a watch that touch is three quick taps on the screen, not on a button and not on an
+          alert (a tap on an alert, such as another rider&apos;s SOS, only closes it), followed by a five
+          second countdown that you can cancel. When the countdown starts, the display asks your
+          phone whether an SOS can be sent; your phone only answers yes or no and alerts nobody. If
+          you do not cancel, the display confirms when the countdown ends, and only then does your
+          phone alert your group and open its SOS screen, as if you had started the SOS there.
+          Cancelling sends nothing more. Nothing but that request and its confirmation leaves the
+          display: no location and no sound. Your phone refuses it when you are not in a group ride,
+          when another phone is sharing the ride, or when commands from displays are turned off, and
+          the display then says that the SOS was not sent. You can turn commands from displays off
+          on your phone.
         </P>
         <P>
           Remove a pairing with Logout on the display or with Remove device on your phone, in
@@ -522,7 +523,7 @@ const sections: LegalSectionData[] = [
           rows={[
             [
               "Location",
-              "Precise location, speed and heading while you use Revon, in the background during a group ride. Places you choose to save, with their coordinates.",
+              "Precise location, speed and heading while you use Revon, in the background during a group ride, and during a solo ride while it is cast to a companion display. Places you choose to save, with their coordinates.",
               "Live location is shown to the riders in your ride and is needed to run the app. Saved places are optional, added by you, private to your account and not shared.",
             ],
             [

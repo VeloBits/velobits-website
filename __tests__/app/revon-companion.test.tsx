@@ -68,6 +68,13 @@ describe("RevonCompanion privacy policy", () => {
     expect(t).toContain("Tap three times quickly");
     expect(t).toContain("five second countdown");
     expect(t).toContain("Cancel stops the countdown and sends nothing more");
+    expect(t).toMatch(/not on a button and not on an alert/);
+    expect(t).toMatch(/only closes that alert/);
+    expect(t).toMatch(
+      /Firebase.s core library, but no Firebase product: no Analytics, no Crashlytics/
+    );
+    expect(t).toMatch(/core library by itself collects nothing and contacts nobody/);
+    expect(t).toMatch(/The Wear OS app has no Firebase in it/);
     expect(t).toMatch(/When it starts, the display asks your phone whether an SOS can be sent/);
     expect(t).toMatch(/only then is the SOS raised on your phone/);
     expect(t).toContain("never from voice");
