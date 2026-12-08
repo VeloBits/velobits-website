@@ -257,18 +257,22 @@ const sections: LegalSectionData[] = [
           account or on a server.
         </P>
         <P>
-          A display can send commands to your phone, and each acts exactly as the same button on the
-          phone does: report a hazard, send a hand signal, heads-up or all OK, set your status, ask
-          for a hand, mute, ask how far or for the next turn, and raise or clear an SOS. An SOS from
-          a display needs a second confirmation by touch or a button, never by voice alone, and it
-          opens your phone&apos;s SOS screen. On RevonCompanion and on a watch that touch is three
-          quick taps on the screen, followed by a five second countdown that you can cancel, and
-          cancelling sends nothing. If you do not cancel, the display asks your phone to raise the
-          SOS and confirms the request itself, and the SOS is then raised on your phone as if you
-          had started it there. Nothing but the request leaves the display: no location and no
-          sound. Your phone refuses it when you are not in a group ride, when another phone is
-          sharing the ride, or when commands from displays are turned off, and the display then says
-          that the SOS was not sent. You can turn commands from displays off on your phone.
+          The link carries commands from a display to your phone, and each acts exactly as the same
+          button on the phone does: report a hazard, send a hand signal, heads-up or all OK, set
+          your status, ask for a hand, mute, ask how far or for the next turn, and raise or clear an
+          SOS. In this release an SOS is the only one a display has a control for; the others exist
+          on your phone only. An SOS from a display needs a second confirmation by touch or a
+          button, never by voice alone, and it opens your phone&apos;s SOS screen. On RevonCompanion
+          and on a watch that touch is three quick taps on the screen, followed by a five second
+          countdown that you can cancel. When the countdown starts, the display asks your phone
+          whether an SOS can be sent; your phone only answers yes or no and alerts nobody. If you do
+          not cancel, the display confirms when the countdown ends, and only then does your phone
+          alert your group and open its SOS screen, as if you had started the SOS there. Cancelling
+          sends nothing more. Nothing but that request and its confirmation leaves the display: no
+          location and no sound. Your phone refuses it when you are not in a group ride, when
+          another phone is sharing the ride, or when commands from displays are turned off, and the
+          display then says that the SOS was not sent. You can turn commands from displays off on
+          your phone.
         </P>
         <P>
           Remove a pairing with Logout on the display or with Remove device on your phone, in

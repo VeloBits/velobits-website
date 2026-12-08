@@ -67,7 +67,9 @@ describe("RevonCompanion privacy policy", () => {
     expect(t).toContain("removed from the watch when you close the invite");
     expect(t).toContain("Tap three times quickly");
     expect(t).toContain("five second countdown");
-    expect(t).toContain("Cancel stops it with nothing sent");
+    expect(t).toContain("Cancel stops the countdown and sends nothing more");
+    expect(t).toMatch(/When it starts, the display asks your phone whether an SOS can be sent/);
+    expect(t).toMatch(/only then is the SOS raised on your phone/);
     expect(t).toContain("never from voice");
     expect(t).not.toContain("read-only");
     expect(t).toContain("Voice commands are planned and are not in this version");

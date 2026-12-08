@@ -176,10 +176,15 @@ describe("Privacy policy: companion displays", () => {
     expect(t).toMatch(
       /the watch does not store them, and RevonCompanion on a phone or tablet never receives them/
     );
-    expect(t).toMatch(/If you do not cancel, the display asks your phone to raise the SOS/);
-    expect(t).not.toMatch(/as the countdown starts/);
+    expect(t).toMatch(
+      /When the countdown starts, the display asks your phone whether an SOS can be sent/
+    );
+    expect(t).toMatch(/your phone only answers yes or no and alerts nobody/);
+    expect(t).toMatch(/If you do not cancel, the display confirms when the countdown ends/);
+    expect(t).toMatch(/In this release an SOS is the only one a display has a control for/);
+    expect(t).not.toMatch(/cancelling sends nothing\./);
     expect(t).toMatch(/when another phone is sharing the ride/);
-    expect(t).toMatch(/Nothing but the request leaves the display/);
+    expect(t).toMatch(/Nothing but that request and its confirmation leaves the display/);
     expect(t).toMatch(/private Wi-Fi link between the two devices is planned/);
     expect(t).toMatch(/It does not affect a watch/);
     expect(t).toMatch(/riders who do not cast, are never asked for it/);

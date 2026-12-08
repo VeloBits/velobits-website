@@ -131,14 +131,15 @@ const sections: LegalSectionData[] = [
           <strong className={strong}>SOS from a display.</strong> Raising an SOS is the one thing
           you can ask your phone to do from RevonCompanion in this version. Tap three times quickly
           in one place on the screen while the display is connected to your phone. A five second
-          countdown follows, and Cancel stops it with nothing sent. If you do not cancel, the
-          display asks your phone to raise the SOS and confirms the request itself; nothing but the
-          request leaves the display, no location and no sound. The SOS is then raised on your phone
-          as if you had started it there: it alerts the riders in your group ride and opens your
-          phone&apos;s SOS screen. As with an SOS started on the phone, the riders in your ride can
-          see your Medical ID while it is active, as the{" "}
-          <A href="/app/revon/privacy">Revon Privacy Policy</A> describes. An SOS always starts from
-          a touch, never from voice.
+          countdown follows. When it starts, the display asks your phone whether an SOS can be sent;
+          your phone only answers yes or no and alerts nobody. Cancel stops the countdown and sends
+          nothing more. If you do not cancel, the display confirms when the countdown ends, and only
+          then is the SOS raised on your phone as if you had started it there: it alerts the riders
+          in your group ride and opens your phone&apos;s SOS screen. As with an SOS started on the
+          phone, the riders in your ride can see your Medical ID while it is active, as the{" "}
+          <A href="/app/revon/privacy">Revon Privacy Policy</A> describes. Nothing but that request
+          and its confirmation leaves the display: no location and no sound. An SOS always starts
+          from a touch, never from voice.
         </P>
         <P>
           Your phone refuses an SOS from a display when you are not in a group ride, when another
@@ -325,8 +326,9 @@ const sections: LegalSectionData[] = [
           <li>
             <strong className={strong}>Sends:</strong> to your phone, what section 3 lists and
             whether the watch has a rotating crown. To the map tile provider, tile requests. An SOS
-            goes to your phone only when you start one with three quick taps and let the five second
-            countdown run out (section 3). The watch sends no other commands.
+            request goes to your phone only when you start one with three quick taps, and the SOS is
+            raised only if you let the five second countdown run out (section 3). The watch sends no
+            other commands.
           </li>
           <li>
             <strong className={strong}>Account, advertising and analytics:</strong> none. No crash
