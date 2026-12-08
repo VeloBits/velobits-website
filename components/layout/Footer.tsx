@@ -10,7 +10,6 @@ export default function Footer() {
   const links = {
     Products: [
       { label: "Revon", href: "/#revon" },
-      { label: "FixMyText", href: brand.fixmytextUrl },
       { label: "Community Pulse", href: "/#community" },
     ],
     Company: [

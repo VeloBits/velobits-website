@@ -32,22 +32,17 @@ describe("Products", () => {
     expect(screen.getByText("#Motorcycles")).toBeInTheDocument();
   });
 
-  it("keeps FixMyText as a live product with its demo and link", () => {
+  it("hides archived products: FixMyText is kept in the data but not shown", () => {
     render(<Products />);
-    expect(screen.getByRole("heading", { name: "FixMyText" })).toBeInTheDocument();
-    expect(screen.getByText("Live Now")).toBeInTheDocument();
-    expect(screen.getByText(/all-in-one text-transformation/i)).toBeInTheDocument();
-    expect(screen.getByText(/254 tools across 12 categories/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Open FixMyText/i })).toHaveAttribute(
-      "href",
-      "https://fixmytext.velobits.dev"
-    );
-    expect(screen.getByText(/I writed this email yesterday/i)).toBeInTheDocument();
+    expect(products.find((p) => p.id === "fixmytext")?.archived).toBe(true);
+    expect(screen.queryByRole("heading", { name: "FixMyText" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Open FixMyText/i })).not.toBeInTheDocument();
   });
 
-  it("renders the In the Lab and Velobits Suite cards", () => {
+  it("no longer has the In the Lab or Velobits Suite cards", () => {
     render(<Products />);
-    expect(screen.getByText(/In the Lab/i)).toBeInTheDocument();
-    expect(screen.getByText(/Velobits Suite/i)).toBeInTheDocument();
+    expect(screen.queryByText(/In the Lab/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Velobits Suite/i)).not.toBeInTheDocument();
+    expect(products.map((p) => p.id)).toEqual(["revon", "fixmytext"]);
   });
 });

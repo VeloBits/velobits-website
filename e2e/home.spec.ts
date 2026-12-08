@@ -85,9 +85,15 @@ test.describe("Homepage", () => {
     await expect(page.locator("#roadmap")).toHaveCount(0);
   });
 
-  test("FixMyText is linked to its live URL", async ({ page }) => {
+  test("FixMyText is archived and not shown on the home page", async ({ page }) => {
     await page.goto("/");
-    const link = page.locator("#products").getByRole("link", { name: /Open FixMyText/i });
-    await expect(link).toHaveAttribute("href", "https://fixmytext.velobits.dev");
+    await expect(page.getByRole("link", { name: /FixMyText/i })).toHaveCount(0);
+  });
+
+  test("the companion showcase switches device from its tabs", async ({ page }) => {
+    await page.goto("/");
+    const stage = page.locator("#cmp-stage");
+    await page.getByRole("tab", { name: /Wear OS watch/i }).click();
+    await expect(stage).toHaveAttribute("data-device", "watch");
   });
 });

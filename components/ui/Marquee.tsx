@@ -7,7 +7,7 @@ const items = [
   "Regroup Points",
   "Ride Cards",
   "Built for Riders",
-  "FixMyText Is Live",
+  "RevonCompanion",
   "Zero Bloat",
 ];
 

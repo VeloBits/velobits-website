@@ -1176,3 +1176,658 @@ html[data-embed] .legal-doc {
   padding-top: 1.25rem;
   padding-bottom: 2.5rem;
 }
+
+/* ── Companion showcase (components/ui/CompanionShowcase.tsx) ────────────────
+   One display that morphs between devices. Everything that changes shape uses
+   the same duration and curve, so the device, its screen, the panels on it and
+   their text size move as one object. Only text fades; shapes never swap. The
+   device always uses the app's own dark palette, whatever the site theme. */
+.cmp-root {
+  --cmp-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --cmp-dur: 1000ms;
+  --cmp-lime: #c8f135;
+  --cmp-ink: #0a0a0a;
+  --cmp-bezel: #1c1c1a;
+  --cmp-text: #f5f5f0;
+  --cmp-muted: #a8a8a0;
+}
+
+.cmp-stage {
+  display: grid;
+  grid-template-columns: minmax(100px, 168px) minmax(40px, 84px) minmax(0, 600px);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Host phone */
+.cmp-host {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cmp-host-phone {
+  display: block;
+  width: 100%;
+  max-width: 168px;
+  height: auto;
+  filter: drop-shadow(0 18px 28px var(--shadow-color-strong));
+}
+.cmp-host-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* The link: dots travelling from the host to the display */
+.cmp-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.4rem;
+}
+.cmp-link-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, transparent, var(--accent-a30), transparent);
+}
+.cmp-link-track i {
+  position: absolute;
+  inset: 0;
+  animation: cmp-flow 1.8s linear infinite;
+}
+.cmp-link-track i:nth-child(2) {
+  animation-delay: -0.6s;
+}
+.cmp-link-track i:nth-child(3) {
+  animation-delay: -1.2s;
+}
+.cmp-link-track i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  box-shadow: 0 0 10px var(--accent-a45);
+}
+@keyframes cmp-flow {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+.cmp-link-label {
+  font-size: 0.58rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* The area the display morphs inside. Its size never depends on the device, so the
+   page around it never moves; container units make every size scale with it. */
+.cmp-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+  contain: layout style;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmp-device {
+  position: relative;
+  box-sizing: border-box;
+  width: 92cqw;
+  height: 60cqw;
+  padding: 2.2cqw;
+  border-radius: 4.5cqw;
+  background: var(--cmp-bezel);
+  box-shadow:
+    0 0 0 1.5px rgb(200 241 53 / 0.5),
+    0 28px 56px rgb(0 0 0 / 0.3);
+  transition-property: width, height, border-radius, padding;
+  transition-duration: var(--cmp-dur);
+  transition-timing-function: var(--cmp-ease);
+}
+[data-device="bike-portrait"] .cmp-device {
+  width: 38cqw;
+  height: 66cqw;
+  border-radius: 6cqw;
+  padding: 2cqw;
+}
+[data-device="watch"] .cmp-device {
+  width: 50cqw;
+  height: 50cqw;
+  border-radius: 25cqw;
+  padding: 2.6cqw;
+}
+[data-device="auto"] .cmp-device {
+  width: 94cqw;
+  height: 46cqw;
+  border-radius: 3cqw;
+  padding: 1.8cqw;
+}
+
+.cmp-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 2.6cqw;
+  background: #0f0f0e;
+  color: var(--cmp-text);
+  font-family: system-ui, sans-serif;
+  font-size: 2.2cqw;
+  line-height: 1.2;
+  transition-property: border-radius;
+  transition-duration: var(--cmp-dur);
+  transition-timing-function: var(--cmp-ease);
+}
+[data-device="bike-portrait"] .cmp-screen {
+  border-radius: 4.2cqw;
+  font-size: 1.95cqw;
+}
+[data-device="watch"] .cmp-screen {
+  border-radius: 25cqw;
+  font-size: 2.4cqw;
+}
+[data-device="auto"] .cmp-screen {
+  border-radius: 1.6cqw;
+  font-size: 2.1cqw;
+}
+
+/* Hardware around the screen: a handlebar clamp, watch straps, a car's dash. */
+.cmp-strap,
+.cmp-mount,
+.cmp-dash {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: var(--cmp-dur);
+  transition-timing-function: var(--cmp-ease);
+}
+.cmp-strap {
+  width: 26cqw;
+  height: 13cqw;
+  margin-left: -13cqw;
+  border-radius: 3cqw;
+  background: var(--cmp-bezel);
+  transform: scaleY(0.3);
+}
+.cmp-strap-top {
+  bottom: calc(100% - 3cqw);
+  transform-origin: bottom;
+}
+.cmp-strap-bottom {
+  top: calc(100% - 3cqw);
+  transform-origin: top;
+}
+[data-device="watch"] .cmp-strap {
+  opacity: 1;
+  transform: none;
+}
+.cmp-mount {
+  top: 100%;
+  width: 12cqw;
+  height: 4.5cqw;
+  margin-left: -6cqw;
+  border-radius: 0 0 2cqw 2cqw;
+  background: linear-gradient(#2a2a27, var(--cmp-bezel));
+}
+[data-device="bike-landscape"] .cmp-mount,
+[data-device="bike-portrait"] .cmp-mount {
+  opacity: 1;
+}
+.cmp-dash {
+  top: calc(100% + 1.6cqw);
+  width: 92%;
+  height: 4.6cqw;
+  margin-left: -46%;
+  border-radius: 3cqw;
+  background: var(--cmp-bezel);
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding-left: 3cqw;
+  transform: translateY(-1.5cqw);
+}
+.cmp-dash i {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: rgb(168 168 160 / 0.45);
+}
+.cmp-dash i:last-child {
+  background: var(--cmp-lime);
+}
+[data-device="auto"] .cmp-dash {
+  opacity: 1;
+  transform: none;
+}
+
+/* The map: one layer for every device */
+.cmp-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cmp-map-ground {
+  fill: #111110;
+}
+.cmp-map-street {
+  stroke: #262624;
+}
+.cmp-map-lane {
+  stroke: #1c1c1a;
+}
+.cmp-map-done {
+  stroke: #6b6b62;
+}
+.cmp-map-route {
+  stroke: var(--cmp-lime);
+}
+.cmp-map-dest-halo {
+  fill: rgb(200 241 53 / 0.25);
+}
+.cmp-map-dest {
+  fill: var(--cmp-lime);
+  stroke: var(--cmp-ink);
+  stroke-width: 3;
+}
+.cmp-map-rider {
+  fill: var(--cmp-text);
+  stroke: var(--cmp-ink);
+  stroke-width: 3;
+}
+.cmp-map-me {
+  fill: var(--cmp-lime);
+  stroke: var(--cmp-ink);
+  stroke-width: 3;
+}
+.cmp-map-me-arrow {
+  fill: var(--cmp-ink);
+}
+
+/* Panels on the screen. They move and resize with the device; their contents fade. */
+.cmp-banner,
+.cmp-turn,
+.cmp-tiles {
+  position: absolute;
+  box-sizing: border-box;
+  transition-property:
+    left, top, width, height, border-radius, opacity, background-color, border-color, color;
+  transition-duration: var(--cmp-dur);
+  transition-timing-function: var(--cmp-ease);
+}
+
+.cmp-banner {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 1em;
+  border-radius: 999px;
+  background: var(--cmp-lime);
+  color: var(--cmp-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  left: 3%;
+  top: 5%;
+  width: 94%;
+  height: 12%;
+}
+.cmp-banner > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+}
+.cmp-banner b {
+  font-weight: 800;
+}
+.cmp-banner em {
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-device="bike-portrait"] .cmp-banner {
+  left: 5%;
+  top: 3.5%;
+  width: 90%;
+  height: 7.5%;
+}
+[data-device="watch"] .cmp-banner {
+  left: 28%;
+  top: 76%;
+  width: 44%;
+  height: 9%;
+  justify-content: center;
+  padding: 0;
+}
+[data-device="watch"] .cmp-banner em {
+  display: none;
+}
+[data-device="auto"] .cmp-banner {
+  left: 3%;
+  top: 80%;
+  width: 94%;
+  height: 14%;
+  background: #e5342b;
+  color: #ffffff;
+}
+
+.cmp-turn {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 0.9em;
+  background: rgb(22 22 21 / 0.94);
+  left: 60%;
+  top: 22%;
+  width: 37%;
+  height: 30%;
+}
+.cmp-turn-inner,
+.cmp-tiles-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.cmp-turn-inner {
+  align-items: center;
+  gap: 0.7em;
+  padding: 0 0.9em;
+}
+.cmp-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+}
+.cmp-arrow-svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--cmp-lime);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmp-turn-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cmp-turn-text b {
+  font-size: 1.8em;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cmp-turn-text small {
+  margin-top: 0.3em;
+  font-size: 0.85em;
+  color: var(--cmp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-device="bike-portrait"] .cmp-turn {
+  left: 5%;
+  top: 14%;
+  width: 90%;
+  height: 20%;
+}
+[data-device="watch"] .cmp-turn {
+  left: 25%;
+  top: 9%;
+  width: 50%;
+  height: 40%;
+  border-color: transparent;
+  background: rgb(15 15 14 / 0);
+}
+[data-device="watch"] .cmp-turn-inner {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0;
+  text-align: center;
+}
+[data-device="watch"] .cmp-arrow {
+  width: 3.4em;
+  height: 3.4em;
+  padding: 0.6em;
+  background: var(--cmp-lime);
+  box-shadow: 0 0 0 0.35em rgb(15 15 14 / 0.6);
+}
+[data-device="watch"] .cmp-arrow-svg {
+  stroke: var(--cmp-ink);
+}
+[data-device="watch"] .cmp-turn-text {
+  align-items: center;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
+}
+[data-device="auto"] .cmp-turn {
+  left: 3%;
+  top: 6%;
+  width: 28%;
+  height: 68%;
+}
+[data-device="auto"] .cmp-turn-inner {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.8em;
+}
+
+.cmp-tiles {
+  left: 60%;
+  top: 56%;
+  width: 37%;
+  height: 38%;
+}
+.cmp-tiles-inner {
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0 0.4em;
+}
+.cmp-tiles-inner span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.cmp-tiles-inner b {
+  font-size: 1.35em;
+  font-weight: 800;
+}
+.cmp-tiles-inner small {
+  font-size: 0.8em;
+  color: var(--cmp-muted);
+}
+[data-device="bike-portrait"] .cmp-tiles {
+  left: 5%;
+  top: 84%;
+  width: 90%;
+  height: 12%;
+}
+[data-device="bike-portrait"] .cmp-tiles-inner {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.2em;
+}
+[data-device="bike-portrait"] .cmp-tiles-inner span {
+  flex-direction: column;
+  gap: 0.1em;
+}
+[data-device="watch"] .cmp-tiles,
+[data-device="auto"] .cmp-tiles {
+  opacity: 0;
+  left: 34%;
+  top: 60%;
+  width: 32%;
+  height: 10%;
+}
+
+/* Contents arrive after the shapes have mostly settled. */
+.cmp-fade {
+  animation: cmp-in 520ms var(--cmp-ease) 420ms both;
+}
+@keyframes cmp-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Device picker */
+.cmp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+.cmp-tab {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.cmp-tab svg {
+  color: var(--accent-ink);
+}
+.cmp-tab:hover {
+  color: var(--ink);
+}
+.cmp-tab[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--accent-a45);
+}
+.cmp-tab:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.cmp-tab-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-fill);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: cmp-progress 4200ms linear forwards;
+}
+.cmp-root[data-playing="false"] .cmp-tab-progress {
+  display: none;
+}
+@keyframes cmp-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cmp-caption {
+  max-width: 54ch;
+  min-height: 3.4em;
+  margin: 1rem auto 0;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+/* Phones: the display on top, the host below it, the link running up between them. */
+@media (max-width: 720px) {
+  .cmp-stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 0.75rem;
+  }
+  .cmp-area {
+    order: 1;
+  }
+  .cmp-link {
+    order: 2;
+    width: 72px;
+  }
+  .cmp-link-track {
+    transform: rotate(-90deg);
+  }
+  .cmp-link-label {
+    display: none;
+  }
+  .cmp-host {
+    order: 3;
+    flex-direction: row;
+    gap: 1rem;
+  }
+  .cmp-host-phone {
+    max-width: 76px;
+  }
+  .cmp-host-caption {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-root *,
+  .cmp-root *::after {
+    transition-duration: 0ms !important;
+    animation: none !important;
+  }
+  .cmp-link-track i:nth-child(1) {
+    transform: translateX(25%);
+  }
+  .cmp-link-track i:nth-child(2) {
+    transform: translateX(50%);
+  }
+  .cmp-link-track i:nth-child(3) {
+    transform: translateX(75%);
+  }
+}

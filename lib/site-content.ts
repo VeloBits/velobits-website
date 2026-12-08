@@ -2,7 +2,7 @@ export const brand = {
   name: "Velobits",
   tagline: "Software that works for you",
   description:
-    "Velobits builds Revon, the group motorcycle ride app with one live map, rider hand signals, SOS and regroup points, and FixMyText, a 254-tool text-transformation platform that is live today.",
+    "Velobits builds Revon, the group motorcycle ride app with one live map, rider hand signals, SOS and regroup points, coming to Android, iOS and Wear OS, with RevonCompanion for a second screen.",
   domain: "https://velobits.dev",
   contactEmail: "support@velobits.dev",
   fixmytextUrl: "https://fixmytext.velobits.dev",
@@ -31,7 +31,7 @@ export const taglines = [
   "Every rider. One live map.",
   "Ride together, arrive together.",
   "Help is one tap away.",
-  "254 text tools, live at fixmytext.velobits.dev.",
+  "Your ride on a second screen.",
 ];
 
 // ── Revon marketing content ─────────────────────────────────────
@@ -149,6 +149,8 @@ export type Product = {
   metricLabel: string | null;
   icon: string;
   featured: boolean;
+  /** Hidden from the site but kept here, so it can come back without being rewritten. */
+  archived?: boolean;
 };
 
 export const products: Product[] = [
@@ -186,6 +188,8 @@ export const products: Product[] = [
   },
   {
     id: "fixmytext",
+    // Archived for now (December 2026): not shown anywhere on the site.
+    archived: true,
     name: "FixMyText",
     status: "Live Now",
     statusTone: "accent",
@@ -225,47 +229,6 @@ export const products: Product[] = [
     metric: "254",
     metricLabel: "Text tools",
     icon: "fixmytext",
-    featured: false,
-  },
-  {
-    id: "mystery",
-    name: "Coming Soon",
-    status: "In the Lab",
-    statusTone: "neutral",
-    shortDescription: "Something new is brewing. Vote on what you'd like us to build next.",
-    longDescription:
-      "We're exploring what to build next. No promises, no roadmap locked in — just community votes that guide the next product.",
-    features: [],
-    tags: ["Productivity", "Developer Tools", "Privacy"],
-    ctaLabel: "Vote in Community →",
-    ctaHref: "#community",
-    launchLabel: "In the Lab",
-    preview: null,
-    seoKeywords: [],
-    metric: null,
-    metricLabel: null,
-    icon: "mystery",
-    featured: false,
-  },
-  {
-    id: "suite",
-    name: "Velobits Suite",
-    status: "2027",
-    statusTone: "neutral",
-    shortDescription:
-      "A full ecosystem of everyday tools — built product by product, driven by this community.",
-    longDescription:
-      "Each product we ship becomes part of the Suite — a cohesive collection of focused tools that work together. One product at a time, starting now.",
-    features: [],
-    tags: ["AI Writing", "Focus Tools", "Dev Utilities"],
-    ctaLabel: null,
-    ctaHref: null,
-    launchLabel: "2027",
-    preview: null,
-    seoKeywords: [],
-    metric: null,
-    metricLabel: null,
-    icon: "suite",
     featured: false,
   },
 ];
@@ -320,8 +283,8 @@ export const updateTypeMeta: Record<UpdateType, { label: string }> = {
 };
 
 // ── Revon companion displays (coming soon) ───────────────────────
-// Marketing wording for the second-screen feature. Only what the protocol does today: a
-// paired display shows the phone's navigation and alerts; the phone stays in charge.
+// Marketing wording for the second screen. Only what the data fact sheet supports
+// (companion/docs/DATA.md in the Revon repo): a display shows the phone's ride, the phone runs it.
 export type CompanionDevice = {
   id: "bike-landscape" | "bike-portrait" | "watch" | "auto";
   icon: string;
@@ -329,28 +292,38 @@ export type CompanionDevice = {
   body: string;
 };
 
+export type CompanionPlatform = { id: string; label: string; icon: string; later?: boolean };
+
 export const revonCompanion = {
-  eyebrow: "Coming soon",
+  eyebrow: "Coming soon · RevonCompanion",
   title: "Your ride on a second screen",
-  lede: "Mount a spare phone or tablet on the handlebars, glance at your wrist, or use the screen in your car. Revon's companion displays show the next turn and every alert from your phone, so the phone can stay in your pocket.",
+  lede: "RevonCompanion turns a spare phone or tablet on your handlebars into a second screen for Revon, and Revon comes to your Wear OS watch and your car's Android Auto screen too. Every display shows the map, the next turn and every alert from your phone, so the phone can stay in your pocket.",
+  platforms: [
+    { id: "android", label: "Android", icon: "phone" },
+    { id: "ios", label: "iOS", icon: "phone" },
+    { id: "wear-os", label: "Wear OS", icon: "watch" },
+    { id: "android-auto", label: "Android Auto", icon: "car" },
+    // Not in the first release (DATA.md section 10), so it is shown as coming later.
+    { id: "apple-watch", label: "Apple Watch", icon: "watch", later: true },
+  ] as CompanionPlatform[],
   devices: [
     {
       id: "bike-landscape",
       icon: "tablet",
-      title: "Bike display, landscape",
-      body: "A spare phone or tablet on the handlebars with the next turn, the map and your riders.",
+      title: "Bike tablet",
+      body: "RevonCompanion on a spare tablet on the handlebars: the map and your riders, with the next turn, your speed and arrival time beside them.",
     },
     {
       id: "bike-portrait",
       icon: "phone",
-      title: "Bike display, portrait",
-      body: "A phone held upright on the handlebars: the next turn on top, the map below it.",
+      title: "Bike phone",
+      body: "RevonCompanion on a spare phone held upright: the next turn on top, the map below it.",
     },
     {
       id: "watch",
       icon: "watch",
-      title: "Watch",
-      body: "The next turn and alerts on a Wear OS watch that is already paired with your phone.",
+      title: "Wear OS watch",
+      body: "The map, the next turn and alerts on a Wear OS watch that is already paired with your phone.",
     },
     {
       id: "auto",

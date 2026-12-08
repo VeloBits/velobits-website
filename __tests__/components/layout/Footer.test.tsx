@@ -32,7 +32,7 @@ describe("Footer", () => {
     render(<Footer />);
     expect(screen.getByText("Products")).toBeInTheDocument();
     expect(screen.getByText("Revon")).toHaveAttribute("href", "/#revon");
-    expect(screen.getByText("FixMyText")).toHaveAttribute("href", "https://fixmytext.velobits.dev");
+    expect(screen.queryByText("FixMyText")).not.toBeInTheDocument();
     expect(screen.getByText("Community Pulse")).toBeInTheDocument();
     expect(screen.queryByText("Roadmap")).not.toBeInTheDocument();
   });

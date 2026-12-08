@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { brand, getFeaturedProduct } from "@/lib/site-content";
+import { getFeaturedProduct } from "@/lib/site-content";
 import { CONTAINER } from "@/lib/ui-classes";
 import RevonPhone from "@/components/ui/RevonPhone";
-import FeatureIcon from "@/components/ui/FeatureIcon";
 
 export default function Hero() {
   const glowRef = useRef<HTMLDivElement>(null);
@@ -44,7 +43,9 @@ export default function Hero() {
                 <span className="absolute inset-0 rounded-full bg-accent opacity-50 animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite]" />
                 <span className="inline-block h-[7px] w-[7px] rounded-full bg-accent" />
               </span>
-              <span className="label-mono text-accent">Coming soon to Android and iOS</span>
+              <span className="label-mono text-accent">
+                Coming soon to Android, iOS and Wear OS
+              </span>
             </div>
 
             {/* The product name carries the scale; the attribution steps down in
@@ -98,18 +99,6 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
-
-            {/* The older product stays one click away. */}
-            <p className="animate-[pop-in_0.6s_ease_0.6s_both] text-[0.8rem] text-subtle">
-              Also from Velobits:{" "}
-              <a
-                href={brand.fixmytextUrl}
-                className="inline-flex items-center gap-1 font-semibold text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
-              >
-                FixMyText is live
-                <FeatureIcon name="external" size={12} />
-              </a>
-            </p>
           </div>
 
           {/* Right: the app */}

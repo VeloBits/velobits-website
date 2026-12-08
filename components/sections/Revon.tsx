@@ -4,12 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureIcon from "@/components/ui/FeatureIcon";
-import {
-  AndroidAutoDisplay,
-  BikeDisplayLandscape,
-  BikeDisplayPortrait,
-  WatchDisplay,
-} from "@/components/ui/CompanionDisplays";
+import CompanionShowcase from "@/components/ui/CompanionShowcase";
 import { revonCompanion, revonFeatures, revonRiderNotes, revonSteps } from "@/lib/site-content";
 import { CONTAINER, SECTION } from "@/lib/ui-classes";
 
@@ -90,44 +85,27 @@ export default function Revon() {
               {revonCompanion.title}
             </h3>
             <p className="text-[0.92rem] leading-[1.8] text-muted">{revonCompanion.lede}</p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Platforms">
+              {revonCompanion.platforms.map((pl) => (
+                <li
+                  key={pl.id}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-card px-3 py-[0.3rem] text-[0.76rem] font-semibold text-foreground"
+                >
+                  <span className="text-accent">
+                    <FeatureIcon name={pl.icon} size={14} />
+                  </span>
+                  {pl.label}
+                  {pl.later && (
+                    <span className="ml-0.5 rounded-full bg-[var(--hover-wash)] px-1.5 py-[0.1rem] text-[0.58rem] font-bold tracking-[0.1em] text-subtle uppercase">
+                      Later
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="grid grid-cols-12 items-end gap-5 max-[820px]:grid-cols-1">
-            {revonCompanion.devices.map((d) => (
-              <li
-                key={d.id}
-                className={`card reveal flex flex-col gap-4 p-6 ${
-                  d.id === "bike-landscape" || d.id === "auto"
-                    ? "col-span-7 max-[820px]:col-span-1"
-                    : "col-span-5 max-[820px]:col-span-1"
-                }`}
-              >
-                <div
-                  className={`mx-auto w-full ${
-                    d.id === "bike-portrait"
-                      ? "max-w-[190px]"
-                      : d.id === "watch"
-                        ? "max-w-[210px]"
-                        : "max-w-[400px]"
-                  }`}
-                >
-                  {d.id === "bike-landscape" && <BikeDisplayLandscape />}
-                  {d.id === "bike-portrait" && <BikeDisplayPortrait />}
-                  {d.id === "watch" && <WatchDisplay />}
-                  {d.id === "auto" && <AndroidAutoDisplay />}
-                </div>
-                <div className="flex gap-3">
-                  <span className="mt-[2px] shrink-0 text-accent">
-                    <FeatureIcon name={d.icon} size={20} />
-                  </span>
-                  <div>
-                    <h4 className="mb-1 text-[0.9rem] font-semibold text-foreground">{d.title}</h4>
-                    <p className="text-[0.82rem] leading-[1.7] text-muted">{d.body}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <CompanionShowcase />
 
           <ul className="reveal mt-8 grid grid-cols-3 gap-6 max-[820px]:grid-cols-1">
             {revonCompanion.notes.map((n) => (
