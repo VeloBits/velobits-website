@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FeatureIcon from "@/components/ui/FeatureIcon";
-import { revonFeatures, revonRiderNotes, revonSteps } from "@/lib/site-content";
+import CompanionShowcase from "@/components/ui/CompanionShowcase";
+import { revonCompanion, revonFeatures, revonRiderNotes, revonSteps } from "@/lib/site-content";
 import { CONTAINER, SECTION } from "@/lib/ui-classes";
 
 export default function Revon() {
@@ -75,6 +76,68 @@ export default function Revon() {
             </li>
           ))}
         </ul>
+
+        {/* Companion displays */}
+        <div id="companion" className="mt-20 scroll-mt-28">
+          <div className="reveal mb-8 max-w-[62ch]">
+            <p className="label-mono mb-3 text-accent">{revonCompanion.eyebrow}</p>
+            <h3 className="mb-4 font-[var(--font-display)] text-[clamp(1.5rem,3.4vw,2.2rem)] leading-[1] font-extrabold tracking-[-0.02em] text-foreground uppercase">
+              {revonCompanion.title}
+            </h3>
+            <p className="text-[0.92rem] leading-[1.8] text-muted">{revonCompanion.lede}</p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Platforms">
+              {revonCompanion.platforms.map((pl) => (
+                <li
+                  key={pl.id}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-card px-3 py-[0.3rem] text-[0.76rem] font-semibold text-foreground"
+                >
+                  <span className="text-accent">
+                    <FeatureIcon name={pl.icon} size={14} />
+                  </span>
+                  {pl.label}
+                  {pl.later && (
+                    <span className="ml-0.5 rounded-full bg-[var(--hover-wash)] px-1.5 py-[0.1rem] text-[0.58rem] font-bold tracking-[0.1em] text-subtle uppercase">
+                      Later
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <CompanionShowcase />
+
+          <ul className="reveal mt-8 grid grid-cols-3 gap-6 max-[820px]:grid-cols-1">
+            {revonCompanion.notes.map((n) => (
+              <li key={n.title} className="flex gap-4">
+                <span className="mt-[2px] shrink-0 text-accent">
+                  <FeatureIcon name={n.icon} size={22} />
+                </span>
+                <div>
+                  <h4 className="mb-1 text-[0.9rem] font-semibold text-foreground">{n.title}</h4>
+                  <p className="text-[0.82rem] leading-[1.7] text-muted">{n.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="reveal mt-6 text-[0.8rem] text-subtle">
+            RevonCompanion has its own{" "}
+            <Link
+              href="/app/revon-companion/privacy"
+              className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+            >
+              privacy policy
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/app/revon-companion/terms"
+              className="font-semibold text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+            >
+              terms of service
+            </Link>
+            .
+          </p>
+        </div>
 
         {/* Built for riders */}
         <div className="card reveal mt-14 grid grid-cols-3 gap-8 bg-gradient-to-br from-accent/4 to-transparent p-8 max-[820px]:grid-cols-1 md:p-10">

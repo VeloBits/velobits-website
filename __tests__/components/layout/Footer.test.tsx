@@ -32,7 +32,7 @@ describe("Footer", () => {
     render(<Footer />);
     expect(screen.getByText("Products")).toBeInTheDocument();
     expect(screen.getByText("Revon")).toHaveAttribute("href", "/#revon");
-    expect(screen.getByText("FixMyText")).toHaveAttribute("href", "https://fixmytext.velobits.dev");
+    expect(screen.queryByText("FixMyText")).not.toBeInTheDocument();
     expect(screen.getByText("Community Pulse")).toBeInTheDocument();
     expect(screen.queryByText("Roadmap")).not.toBeInTheDocument();
   });
@@ -57,6 +57,14 @@ describe("Footer", () => {
       "/app/revon/delete-account"
     );
     expect(screen.getByText("Cookie Policy")).toHaveAttribute("href", "/legal/cookies");
+    expect(screen.getByText("RevonCompanion Privacy Policy")).toHaveAttribute(
+      "href",
+      "/app/revon-companion/privacy"
+    );
+    expect(screen.getByText("RevonCompanion Terms of Service")).toHaveAttribute(
+      "href",
+      "/app/revon-companion/terms"
+    );
     expect(screen.getByText("Payment Policy")).toHaveAttribute("href", "/legal/payments");
   });
 

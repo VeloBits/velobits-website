@@ -30,7 +30,7 @@ const syne = Syne({
 export const metadata: Metadata = {
   title: "Velobits: Revon Group Motorcycle Ride App",
   description:
-    "Revon puts your whole riding group on one live map, with rider hand signals, SOS and regroup points. By Velobits, makers of FixMyText. Join the Revon waitlist.",
+    "Revon puts your whole riding group on one live map, with rider hand signals, SOS and regroup points. By Velobits. Join the Revon waitlist.",
   keywords: [
     "Velobits",
     "Revon",
@@ -38,7 +38,8 @@ export const metadata: Metadata = {
     "live location for riders",
     "motorcycle convoy",
     "rider SOS",
-    "FixMyText",
+    "RevonCompanion",
+    "Wear OS",
     "waitlist",
   ],
   alternates: {
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Velobits: Revon Group Motorcycle Ride App",
     description:
-      "Revon puts your whole riding group on one live map, with rider hand signals, SOS and regroup points. By Velobits, makers of FixMyText. Join the Revon waitlist.",
+      "Revon puts your whole riding group on one live map, with rider hand signals, SOS and regroup points. By Velobits. Join the Revon waitlist.",
     url: "https://velobits.dev/",
     siteName: "Velobits",
     type: "website",
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Velobits: Revon Group Motorcycle Ride App",
     description:
-      "Revon puts your whole riding group on one live map, with rider hand signals, SOS and regroup points. By Velobits, makers of FixMyText. Join the Revon waitlist.",
+      "Revon puts your whole riding group on one live map, with rider hand signals, SOS and regroup points. By Velobits. Join the Revon waitlist.",
   },
   metadataBase: new URL("https://velobits.dev"),
 };

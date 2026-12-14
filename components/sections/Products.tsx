@@ -42,9 +42,11 @@ export default function Products() {
         />
 
         <div className="products-grid grid grid-cols-1 md:grid-cols-2 items-stretch gap-5">
-          {products.map((p, idx) => (
-            <ProductCard key={p.id} product={p} idx={idx} />
-          ))}
+          {products
+            .filter((p) => !p.archived)
+            .map((p, idx) => (
+              <ProductCard key={p.id} product={p} idx={idx} />
+            ))}
         </div>
       </div>
     </section>

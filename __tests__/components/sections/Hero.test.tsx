@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
 import Hero from "@/components/sections/Hero";
-import { brand, getFeaturedProduct } from "@/lib/site-content";
+import { getFeaturedProduct } from "@/lib/site-content";
 
 describe("Hero", () => {
   beforeEach(() => {
@@ -22,7 +22,7 @@ describe("Hero", () => {
 
   it("renders the coming-soon eyebrow", () => {
     render(<Hero />);
-    expect(screen.getByText(/Coming soon to Android and iOS/i)).toBeInTheDocument();
+    expect(screen.getByText(/Coming soon to Android, iOS and Wear OS/i)).toBeInTheDocument();
   });
 
   it("renders the supporting description copy", () => {
@@ -56,11 +56,9 @@ describe("Hero", () => {
     expect(screen.getByRole("img", { name: /Revon ride screen/i })).toBeInTheDocument();
   });
 
-  it("keeps FixMyText one click away on its live URL", () => {
+  it("does not link to FixMyText while it is archived", () => {
     render(<Hero />);
-    const link = screen.getByRole("link", { name: /FixMyText is live/i });
-    expect(link).toHaveAttribute("href", brand.fixmytextUrl);
-    expect(brand.fixmytextUrl).toBe("https://fixmytext.velobits.dev");
+    expect(screen.queryByText(/FixMyText/i)).not.toBeInTheDocument();
   });
 
   it("renders the scroll hint", () => {
