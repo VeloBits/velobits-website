@@ -536,7 +536,7 @@ export const helpGuides: HelpGuide[] = [
     sections: [
       {
         heading: "Set it up",
-        body: 'There is nothing to pair in Revon. A watch that is already paired with your phone is listed under "Connected devices" by itself. If the watch says "Pair your watch", pair it with your phone in the watch\'s own app first.',
+        body: 'There is nothing to pair in Revon. A watch that is already paired with your Android phone is listed under "Connected devices" by itself. If the watch says "Pair your watch", pair it with your phone in the watch\'s own app first.',
       },
       {
         heading: "During a ride",
@@ -607,6 +607,10 @@ export const helpFaq: HelpFaq[] = [
   {
     q: "Does RevonCompanion need an account?",
     a: "No. It is paired with your phone and shows what your phone sends it. It never signs in and never contacts our servers.",
+  },
+  {
+    q: "Which phones and watches work with RevonCompanion?",
+    a: "A display connects to Revon on an Android phone. Revon on an iPhone cannot connect displays over Bluetooth yet. A Wear OS watch works with an Android phone only, because Wear OS watches pair with Android phones.",
   },
   {
     q: "Is there an Apple Watch app, Android Auto or voice control?",
