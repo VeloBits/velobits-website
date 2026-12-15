@@ -25,6 +25,7 @@ export const navLinks = [
   { label: "Community", href: "/#community", soon: false },
   { label: "Updates", href: "/#updates", soon: false },
   { label: "About", href: "/#about", soon: false },
+  { label: "Help", href: "/help", soon: false },
 ];
 
 export const taglines = [
