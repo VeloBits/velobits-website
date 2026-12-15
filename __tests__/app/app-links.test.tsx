@@ -21,13 +21,17 @@ describe("assetlinks.json (Android App Links)", () => {
     expect(entry.target.sha256_cert_fingerprints).toContain(
       "8C:FE:85:0D:81:8D:D4:FA:21:CD:63:8A:DC:BB:B0:05:E2:E4:8B:10:CB:A1:2C:DD:D3:A3:98:47:B2:A9:22:CC"
     );
+    // The replacement upload key (2026-12-06), from app/credentials/upload_certificate.pem.
+    expect(entry.target.sha256_cert_fingerprints).toContain(
+      "CD:3C:AF:F8:52:21:13:2A:B2:44:1C:12:20:A7:DE:3E:D3:6F:5C:A2:55:7D:43:A6:19:8F:EC:53:76:3A:1C:AA"
+    );
   });
 
   it("adds Google Play's signing key from the environment and ignores malformed values", () => {
     expect(
       androidFingerprints({ REVON_PLAY_SIGNING_SHA256: `${PLAY.toLowerCase()}, nonsense` } as never)
-    ).toEqual([expect.stringMatching(/^8C:FE/), PLAY]);
-    expect(androidFingerprints({} as never)).toHaveLength(1);
+    ).toEqual([expect.stringMatching(/^8C:FE/), expect.stringMatching(/^CD:3C/), PLAY]);
+    expect(androidFingerprints({} as never)).toHaveLength(2);
   });
 });
 
