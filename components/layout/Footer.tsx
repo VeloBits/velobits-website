@@ -14,6 +14,7 @@ export default function Footer() {
     ],
     Company: [
       { label: "About", href: "/#about" },
+      { label: "Help and guides", href: "/help" },
       { label: "Join Waitlist", href: "/#waitlist" },
       { label: "Contact", href: `mailto:${brand.contactEmail}` },
     ],
